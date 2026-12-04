@@ -1,0 +1,60 @@
+<!DOCTYPE HTML>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout.html :: layout(~{::title}, ~{::section})}">
+
+<head>
+  <title>Dashboards | ARDC Research Link Australia</title>
+</head>
+
+<body>
+  <section class="section">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a th:href="@{/}">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Interactive Dashboards</li>
+        </ol>
+      </nav>
+      <div class="row">
+        <div class="col-12">
+          <h1 class="page-title">Interactive Dashboards</h1>
+          <h2 class="page-subtitle">Visual insights into Australian research-industry collaboration networks.</h2>
+        </div>
+      </div>
+      <div class="row mb-4">
+        <div class="col">
+          <ul class="list-bullet">
+            <li>Nine available dashboards via analysis of ARC public grants information.</li>
+            <li>More dashboards will be added as additional grants information becomes available.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    </div>
+    <div class="container-fluid">
+      <div class="row bg-secondary">
+        <div class="col-12 d-flex align-items-center justify-content-center">
+          <label class="text-white">Select Dashboard:</label>
+
+          <div class="dropdown mx-2">
+            <button class="btn btn-secondary rounded-0 dropdown-toggle" type="button" id="dbdropdownMenuButton"
+              data-bs-toggle="dropdown" aria-expanded="false" aria-labelledby="defaultOption">
+              <!-- Placeholder text removed -->
+            </button>
+            <ul class="dropdown-menu dashboard-selector" aria-labelledby="dbdropdownMenuButton">
+              <!-- Iterate over dashboards to create dropdown items -->
+              <li th:each="db, iterStat : ${dashboards}" class="dropdown-item-db dropdown-item"
+                th:data-value="${srcUrl+db.id+'?embed=true'}" id="defaultOption" data-bs-toggle="popover"
+                th:attr="data-bs-content=${db.description}, data-title=${db.title}" data-bs-placement="top" data-bs-trigger="hover"
+                data-bs-html="true">
+                <span th:text="${db.title}"></span>
+              </li>
+              <!-- Add other options similarly with different tooltip texts -->
+            </ul>
+          </div>
+        </div>
+      </div>
+      <iframe id="dashboard-iframe" height="1620" width="100%"></iframe>
+    </div>
+  </section>
+</body>

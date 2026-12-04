@@ -1,0 +1,39 @@
+# RLA Portal - runs against the RLA registry's local Docker stack.
+#
+# The portal has no data store of its own: it reads the Elasticsearch indices
+# built by the RLA registry and checks JSON-API tokens in the registry's Redis.
+# Start the registry stack first (its compose project creates the `rla_default`
+# network), then:
+#
+#   cp .env.example .env        # JWT_SECRET must equal the registry's
+#   docker compose up -d --build
+#
+# See README.md for details.
+
+name: rla-portal
+
+services:
+  portal:
+    build: .
+    image: rla-portal:local
+    environment:
+      ES_HOST: elasticsearch
+      ES_PORT: "9200"
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      JWT_SECRET: ${JWT_SECRET:?set in .env (must equal the registry's JWT_SECRET)}
+      APP_ENVIRONMENT: ${APP_ENVIRONMENT:-Local}
+      KIBANA_URL: ${KIBANA_URL:-http://localhost:5601/kibana/}
+      KIBANA_INTERNAL_URL: ${KIBANA_INTERNAL_URL:-http://localhost:5601/kibana/}
+      JAVA_OPTS: ${PORTAL_JAVA_OPTS:--Xms256m -Xmx1g}
+    ports:
+      - "${PORTAL_HOST_PORT:-8090}:8090"
+    networks:
+      - registry
+    # Elasticsearch must be reachable when the portal starts
+    restart: on-failure
+
+networks:
+  registry:
+    external: true
+    name: ${RLA_REGISTRY_NETWORK:-rla_default}

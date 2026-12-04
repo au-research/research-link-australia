@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="683" height="437" viewBox="0 0 683 437">
+  <defs>
+    <clipPath id="clip-path">
+      <path id="Path_8245" data-name="Path 8245" d="M0-78.249H125.838V4.195H0Z" transform="translate(0 78.249)" fill="none"/>
+    </clipPath>
+    <clipPath id="clip-RLA">
+      <rect width="683" height="437"/>
+    </clipPath>
+  </defs>
+  <g id="RLA" clip-path="url(#clip-RLA)">
+    <rect width="683" height="437" fill="#fff"/>
+    <g id="Group_8199" data-name="Group 8199" transform="translate(258.033 138.532)">
+      <g id="Group_7614" data-name="Group 7614" transform="translate(0 0)" clip-path="url(#clip-path)">
+        <g id="Group_7608" data-name="Group 7608" transform="translate(35.131 42.81)">
+          <path id="Path_8239" data-name="Path 8239" d="M1.391,1.934H-22.326a3.564,3.564,0,0,1-3.615-3.51v-9.286c0-13.933,12.236-25.223,27.332-25.223S28.722-24.791,28.722-10.862v9.285a3.564,3.564,0,0,1-3.615,3.51Z" transform="translate(25.941 36.085)" fill="none" stroke="#404041" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        </g>
+        <g id="Group_7609" data-name="Group 7609" transform="translate(49.789 9.016)">
+          <path id="Path_8240" data-name="Path 8240" d="M1.3.629A12.549,12.549,0,0,1-11.437,12.986,12.547,12.547,0,0,1-24.169.629,12.549,12.549,0,0,1-11.437-11.729,12.55,12.55,0,0,1,1.3.629" transform="translate(24.169 11.729)" fill="#404041" stroke="#404041" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        </g>
+        <g id="Group_7610" data-name="Group 7610" transform="translate(1.614 34.897)">
+          <path id="Path_8241" data-name="Path 8241" d="M1.252,1.742H-20.1a3.207,3.207,0,0,1-3.254-3.16V-9.778c0-12.542,11.014-22.709,24.6-22.709a25.646,25.646,0,0,1,16.982,6.276" transform="translate(23.35 32.488)" fill="none" stroke="#404041" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        </g>
+        <g id="Group_7611" data-name="Group 7611" transform="translate(14.343 1.625)">
+          <path id="Path_8242" data-name="Path 8242" d="M1.213.589A11.926,11.926,0,0,1-10.351,12.865,11.927,11.927,0,0,1-22.628,1.3,11.926,11.926,0,0,1-11.063-10.976c.119,0,.238-.005.356-.005A11.749,11.749,0,0,1,1.213.589" transform="translate(22.633 10.982)" fill="none" stroke="#404041" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2"/>
+        </g>
+        <g id="Group_7612" data-name="Group 7612" transform="translate(82.673 34.897)">
+          <path id="Path_8243" data-name="Path 8243" d="M.864,1.742H22.215a3.207,3.207,0,0,0,3.254-3.16V-9.778c0-12.542-11.014-22.709-24.6-22.709a25.642,25.642,0,0,0-16.982,6.276" transform="translate(16.116 32.488)" fill="none" stroke="#404041" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2"/>
+        </g>
+        <g id="Group_7613" data-name="Group 7613" transform="translate(87.753 1.783)">
+          <path id="Path_8244" data-name="Path 8244" d="M0,.585A11.847,11.847,0,1,0,12.195-10.9c-.118,0-.235-.005-.353-.005A11.674,11.674,0,0,0,0,.585" transform="translate(0.005 10.91)" fill="none" stroke="#404041" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        </g>
+      </g>
+    </g>
+    <g id="Ellipse_59" data-name="Ellipse 59" transform="translate(236 99)" fill="none" stroke="#404041" stroke-width="2">
+      <ellipse cx="85" cy="85.5" rx="85" ry="85.5" stroke="none"/>
+      <ellipse cx="85" cy="85.5" rx="84" ry="84.5" fill="none"/>
+    </g>
+    <g id="Group_8204" data-name="Group 8204" transform="translate(496.199 53.276)">
+      <g id="Group_8200" data-name="Group 8200" transform="translate(30.187 27.979)">
+        <path id="Path_11067" data-name="Path 11067" d="M48.919,107.752H35.4a2.03,2.03,0,0,1-2.06-2V100.46c0-7.94,6.972-14.375,15.575-14.375s15.575,6.436,15.575,14.375v5.291a2.03,2.03,0,0,1-2.06,2Z" transform="translate(-9.577 -23.488)" fill="none" stroke="#404041" stroke-width="2"/>
+        <path id="Path_11068" data-name="Path 11068" d="M60,68.89a8.5,8.5,0,1,1-8.5-8.251A8.379,8.379,0,0,1,60,68.89" transform="translate(-12.124 -18.234)" fill="none" stroke="#404041" stroke-width="2"/>
+        <path id="Path_11069" data-name="Path 11069" d="M30.959,52.956a9.891,9.891,0,0,1,15.941.665" transform="translate(-9.822 -16.101)" fill="none" stroke="#404041" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        <path id="Path_11070" data-name="Path 11070" d="M44.812,36.7a5.161,5.161,0,1,1-5.16-5.007,5.084,5.084,0,0,1,5.16,5.007" transform="translate(-10.755 -11.474)" fill="#404041"/>
+        <path id="Path_11071" data-name="Path 11071" d="M57.995,52.982a9.914,9.914,0,0,1,15.6.1" transform="translate(-15.204 -16.101)" fill="none" stroke="#404041" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        <path id="Path_11072" data-name="Path 11072" d="M70.7,36.134A4.574,4.574,0,1,1,66.129,31.7,4.506,4.506,0,0,1,70.7,36.134" transform="translate(-15.558 -10.905)" fill="none" stroke="#404041" stroke-width="2"/>
+        <path id="Path_11073" data-name="Path 11073" d="M24.481,98.73H13.1a1.709,1.709,0,0,1-1.735-1.684V92.591c0-6.684,5.87-12.1,13.113-12.1a13.668,13.668,0,0,1,9.051,3.346" transform="translate(-3.781 -22.011)" fill="none" stroke="#404041" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        <path id="Path_11074" data-name="Path 11074" d="M32.155,64a6.113,6.113,0,1,1-6.111-5.93A6.022,6.022,0,0,1,32.155,64" transform="translate(-5.316 -16.851)" fill="none" stroke="#404041" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        <path id="Path_11075" data-name="Path 11075" d="M77.587,98.73H88.966A1.709,1.709,0,0,0,90.7,97.047V92.591c0-6.684-5.87-12.1-13.113-12.1a13.668,13.668,0,0,0-9.051,3.346" transform="translate(-18.859 -22.011)" fill="none" stroke="#404041" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        <path id="Path_11076" data-name="Path 11076" d="M71.07,64.586a7.161,7.161,0,1,0,7.158-6.947,7.055,7.055,0,0,0-7.158,6.947" transform="translate(-19.527 -17.442)" fill="#404041"/>
+        <path id="Path_11077" data-name="Path 11077" d="M7.543,62.7a39.851,39.851,0,1,1,66.817-.116" transform="translate(-1.063 -1.063)" fill="none" stroke="#404041" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+      </g>
+      <g id="Ellipse_60" data-name="Ellipse 60" transform="translate(-0.199 -0.276)" fill="none" stroke="#404041" stroke-width="2">
+        <circle cx="70" cy="70" r="70" stroke="none"/>
+        <circle cx="70" cy="70" r="69" fill="none"/>
+      </g>
+    </g>
+    <path id="Path_11082" data-name="Path 11082" d="M-3955.844,117.219l91.762-26.173" transform="translate(4363.423 57.992)" fill="none" stroke="#404041" stroke-width="2"/>
+    <path id="Path_11083" data-name="Path 11083" d="M0,35.789,52.019,0" transform="matrix(0.259, 0.966, -0.966, 0.259, 421.363, 228.626)" fill="none" stroke="#404041" stroke-width="2"/>
+    <g id="Group_8203" data-name="Group 8203" transform="translate(68.877 108.317)">
+      <g id="Group_8201" data-name="Group 8201" transform="translate(0 0)">
+        <g id="Group_8198" data-name="Group 8198" transform="translate(0 0)">
+          <line id="Line_251" data-name="Line 251" x1="12.393" y1="12.314" transform="translate(28.746 43.058)" fill="none" stroke="#404041" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+          <g id="Group_7624" data-name="Group 7624">
+            <path id="Path_8252" data-name="Path 8252" d="M155.432,172.756h20.135a3.025,3.025,0,0,0,3.07-2.98v-7.884c0-11.828-10.388-21.418-23.205-21.418a24.181,24.181,0,0,0-16.015,5.92" transform="translate(-98.278 -112.237)" fill="none" stroke="#404041" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+            <path id="Path_8253" data-name="Path 8253" d="M152.162,59.266a12.1,12.1,0,1,0,12.095-11.739,11.921,11.921,0,0,0-12.095,11.739" transform="translate(-107.151 -47.527)" fill="none" stroke="#404041" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+            <ellipse id="Ellipse_56" data-name="Ellipse 56" cx="17.198" cy="17.198" rx="17.198" ry="17.198" transform="translate(0 11.739)" fill="none" stroke="#404041" stroke-miterlimit="10" stroke-width="2"/>
+            <path id="Path_8254" data-name="Path 8254" d="M24.078,108.946h0a12.373,12.373,0,0,1,16.568-5.629h0" transform="translate(-17.978 -85.479)" fill="none" stroke="#404041" stroke-linecap="round" stroke-width="2"/>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g id="Ellipse_61" data-name="Ellipse 61" transform="translate(47 77)" fill="none" stroke="#404041" stroke-width="2">
+      <circle cx="62" cy="62" r="62" stroke="none"/>
+      <circle cx="62" cy="62" r="61" fill="none"/>
+    </g>
+    <g id="Group_8205" data-name="Group 8205" transform="translate(413.027 258.432)">
+      <g id="Group_8202" data-name="Group 8202" transform="translate(22.613 34.14)">
+        <path id="Path_11078" data-name="Path 11078" d="M190.274,15.4V69.341H141.733V2.079h35.219Z" transform="translate(-105.237 -2.079)" fill="none" stroke="#404041" stroke-width="2"/>
+        <line id="Line_373" data-name="Line 373" x2="20.309" transform="translate(50.667 21.74)" fill="none" stroke="#404041" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2"/>
+        <line id="Line_374" data-name="Line 374" x2="20.309" transform="translate(50.667 35.308)" fill="none" stroke="#404041" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2"/>
+        <line id="Line_375" data-name="Line 375" x2="20.309" transform="translate(50.667 48.876)" fill="none" stroke="#404041" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2"/>
+        <path id="Path_11079" data-name="Path 11079" d="M34.115,81.65a27.615,27.615,0,0,1,0-55.23" transform="translate(-6.5 -20.451)" fill="none" stroke="#404041" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2"/>
+        <path id="Path_11080" data-name="Path 11080" d="M76.1,58.478l6.545-6.545,6.546,6.545" transform="translate(-60.971 -33.884)" fill="none" stroke="#404041" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        <text id="_" data-name="$" transform="translate(13.808 43.97)" fill="#404041" font-size="23" font-family="ProximaNova-Semibold, Proxima Nova" font-weight="600"><tspan x="0" y="0">$</tspan></text>
+      </g>
+      <g id="Ellipse_62" data-name="Ellipse 62" transform="translate(-0.028 -0.432)" fill="none" stroke="#404041" stroke-width="2">
+        <ellipse cx="67.5" cy="68" rx="67.5" ry="68" stroke="none"/>
+        <ellipse cx="67.5" cy="68" rx="66.5" ry="67" fill="none"/>
+      </g>
+    </g>
+    <path id="Path_11081" data-name="Path 11081" d="M-3890.507,26.107l61.357,17.909" transform="translate(4063.475 124.82)" fill="none" stroke="#404041" stroke-width="2"/>
+  </g>
+</svg>

@@ -1,0 +1,26 @@
+<!DOCTYPE HTML>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout.html :: layout(~{::title}, ~{::section})}">
+<head>
+    <title>Error | Research Link Australia</title>
+</head>
+<body>
+    <section class="section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                <h1 class="text-5xl text-center mb-4">An error has occurred.</h1>
+            </div>
+            <div class="row">
+                <div class="col-sm-3"></div>
+                <div class="col-sm-9">
+                    <p class="mb-2">There was an error submitting your data access request</p>
+                    <p class="mb-2">Please use the "Feedback" button below to inform our support team of the error.</p>
+                    <p class="mb-2">Please include your email address, the dataset title and the dataset DOI</p>
+
+                    <p class="description" th:if="${errorText}" th:text="'Error: ' + ${errorText}"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

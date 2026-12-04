@@ -1,0 +1,70 @@
+<nav th:fragment="pagination(page)" class="my-2" aria-label="navigation">
+    <ul class="pagination justify-content-center">
+        <li class="page-item">
+            <a th:if="${page.number > 0}" class="page-link"
+            th:href="@{/view/organisation(id=${organisation.getId()},researcherPage=0)}"
+            aria-label="Previous">
+                <span aria-hidden="true"><i class="fa fa-angle-double-left"></i></span>
+            </a>
+            <a th:if="${page.number == 0}" class="page-link" aria-label="Previous">
+                <span aria-hidden="true"><i class="fa fa-angle-double-left"></i></span>
+            </a>
+        </li>
+        <li class="page-item">
+            <a th:if="${page.number > 0}" class="page-link"
+            th:href="@{/view/organisation(id=${organisation.getId()},researcherPage=${page.number-1})}"
+            aria-label="Previous">
+                <span aria-hidden="true"><i class="fa fa-angle-left"></i></span>
+            </a>
+            <a th:if="${page.number == 0}" class="page-link" aria-label="Previous">
+                <span aria-hidden="true"><i class="fa fa-angle-left"></i></span>
+            </a>
+        </li>
+        <th:block th:each="i: ${#numbers.sequence(page.firstPageNumber, page.lastPageNumber)}">
+            <li th:if="${i == page.number}" class="page-item active">
+                <a class="page-link" th:text="${i+1}"></a>
+            </li>
+            <li th:if="${i != page.number && i < 999}" class="page-item">
+                <a class="page-link"
+                th:href="@{/view/organisation(id=${organisation.getId()},researcherPage=${i})}"
+                th:text="${i+1}"></a>
+            </li>
+        </th:block>
+        <li class="page-item">
+            <a th:if="${page.number < 999  and page.totalPages > 999}" class="page-link"
+            th:href="@{/view/organisation(id=${organisation.getId()},researcherPage=${page.number+1})}"
+            aria-label="Next">
+                <span aria-hidden="true"><i class="fa fa-angle-right"></i></span>
+            </a>
+            <a th:if="${page.number < 999  and page.totalPages < 999 and page.number == page.totalPages}" class="page-link"
+            th:href="@{/view/organisation(id=${organisation.getId()},researcherPage=${page.totalPages})}"
+            aria-label="Next">
+                <span aria-hidden="true"><i class="fa fa-angle-right"></i></span>
+            </a>
+            <a th:if="${page.number < 999  and page.totalPages < 999 and page.number != page.totalPages}" class="page-link"
+            th:href="@{/view/organisation(id=${organisation.getId()},researcherPage=${page.number+1})}"
+            aria-label="Next">
+                <span aria-hidden="true"><i class="fa fa-angle-right"></i></span>
+            </a>
+            <a th:if="${page.number == 999}" class="page-link" aria-label="Next">
+                <span aria-hidden="true"><i class="fa fa-angle-right"></i></span>
+            </a>
+        </li>
+        <li  class="page-item">
+            <a th:if="${page.number < 999 and page.totalPages > 999}" class="page-link"
+            th:href="@{/view/organisation(id=${organisation.getId()},researcherPage=${999})}"
+            aria-label="Next">
+                <span aria-hidden="true"><i class="fa fa-angle-double-right"></i></span>
+            </a>
+            <a th:if="${page.number < 999 and page.totalPages < 999}" class="page-link"
+            th:href="@{/view/organisation(id=${organisation.getId()},researcherPage=${page.totalPages})}"
+            aria-label="Next">
+                <span aria-hidden="true"><i class="fa fa-angle-double-right"></i></span>
+            </a>
+            <a th:if="${page.number == 999}" class="page-link" aria-label="Next">
+                <span aria-hidden="true"><i class="fa fa-angle-double-right"></i></span>
+            </a>
+        </li>
+    </ul>
+    <!-- <p th:text="${'Showing ' + (page.number*10+1) + ' to ' + (page.number*10+10) + ' of ' + organisation.getResearchers().size() + ' researchers'}"></p> -->
+</nav>

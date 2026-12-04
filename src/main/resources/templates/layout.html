@@ -1,0 +1,75 @@
+<!DOCTYPE HTML>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:fragment="layout(title, content)">
+
+<head>
+  <title th:replace="${title}">ARDC Research Link Australia</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <meta property="og:title" content="ARDC Research Link Australia" />
+  <meta property="og:description"
+    content="Discover and share information about research collaboration and research capabilities to enhance connections between academic research, industry applications, and funding initiatives." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://researchlink.ardc.edu.au/images/about-header.jpg" />
+  <meta property="og:url" content="https://researchlink.ardc.edu.au/" />
+
+  <script th:src="@{/js/vendor.js}"></script>
+  <script th:src="@{/js/jquery/1.7.2_jquery.js}"></script>
+  <script th:src="@{/js/d3.min.js}"></script>
+  <script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+  <script th:src="@{/js/clicky-menus.js}"></script>
+  <script th:src="@{/js/bundle.js}"></script>
+  <script th:src="@{/js/client-pagination.js}"></script>
+  <script th:src="@{/js/template-literals.js}"></script>
+  <script>
+    function changeSelection(element) {
+      var value = element.getAttribute('data-value');
+      var title = element.getAttribute('data-title');
+      document.getElementById('selected-option').innerText = title;
+      document.getElementById('target').value = value;
+      console.log(document.getElementById('target').value + ' is the target');
+    };
+
+
+    $(document).on("click", ".read-more-btn", function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      const $span = $(this).closest("div").find(".clamped-text");
+      const isExpanded = $span.toggleClass("expanded").hasClass("expanded");
+      $(this).attr("aria-expanded", isExpanded);
+    });
+
+  </script>
+  <link rel="stylesheet" th:href="@{/css/fontawesome/all.min.css}" />
+  <link rel="icon" type="image/png" th:href="@{/favicon.ico}" />
+  <!-- <link rel="stylesheet" th:href="@{/css/bundle.css}"/> -->
+  <link rel="stylesheet" th:href="@{/css/main.css}" />
+
+</head>
+
+<body>
+
+  <div th:if="!${@urlService.getEnvironmentName()=='production'}" class="bg-warning">
+    <h4 class="text-center m-0"><span class="text-capitalize" th:text="${@urlService.getEnvironmentName()}"></span> :
+      Research Link Australia</h4>
+  </div>
+
+  <!-- Include main header nav -->
+  <div th:replace="fragments/header :: section"></div>
+
+  <!-- Include page content -->
+  <div th:replace="${content}"></div>
+
+  <!-- Include main footer -->
+  <div th:replace="~{fragments/footer.html}"></div>
+
+  <div class="bottom-fixed-util-buttons position-fixed bottom-0 end-0 p-4">
+    <a id="back-to-top" href="javascript:(void)" class="btn btn-light btn-sm shadow-sm" role="button"
+      style="display: none;"><i class="fas fa-chevron-up"></i> Top</a>
+    <!-- a class="btn btn-light btn-sm shadow-sm" href="" target="_blank">
+        <i class="fa fa-question-circle"></i> Help
+    </a-->
+  </div>
+
+</body>
+
+</html>

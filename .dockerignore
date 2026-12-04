@@ -1,0 +1,12 @@
+.git
+.idea
+.vscode
+node_modules
+node
+target
+logs
+.env
+
+# Never bake local configuration (it may contain real secrets) into an image
+**/application.properties
+**/log4j2.xml

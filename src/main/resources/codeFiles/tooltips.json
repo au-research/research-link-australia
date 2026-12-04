@@ -1,0 +1,26 @@
+{"tooltips":[
+	{"id":"f_r_summary.forSubjects","tip":"Research Link Australia uses <a href=\"https://www.abs.gov.au/statistics/classifications/australian-and-new-zealand-standard-research-classification-anzsrc/latest-release#background-and-review\" target=\"_blank\" >ANZSRC FOR </a> codes to classify Research Topics."},
+	{"id":"f_r_summary.seoSubjects","tip":"Research Link Australia uses <a href=\"https://www.abs.gov.au/statistics/classifications/australian-and-new-zealand-standard-research-classification-anzsrc/latest-release#background-and-review\" target=\"_blank\" >ANZSRC SEO </a> codes to classify Research Socio-Economic Objectives."},
+	{"id":"f_r_funder","tip":"This filter references funder"},
+	{"id":"f_r_status","tip":"This filter references funding status"},
+	{"id":"f_r_fundingScheme","tip":"This filter references ARC and NHMRC Funding Schemes."},
+	{"id":"f_r_countryCodes","tip":"This filter references countries."},
+	{"id":"f_r_stateCodes","tip":"This filter references Australian States."},
+	{"id":"f_r_currentOrganisationName","tip":"In Research Link Australia (RLA), a \"current organisation\" indicates a researcher's current employment or associations. "},
+	{"id":"f_r_externalProfiles","tip":"RLA highlights core research capabilities and may not list all work (e.g., publications or grants). External profiles offer more detail."},
+	{"id":"f_r_abrTypeRaw","tip":"This filter references business types defined by the Australian Business Register (ABR). Organisations that do not have an ABR number in RLA are classified as \"Other Organisations\"."},
+	{"id":"r_s_research-topic","tip":"Research Link Australia uses <a href=\"https://www.abs.gov.au/statistics/classifications/australian-and-new-zealand-standard-research-classification-anzsrc/latest-release#background-and-review\" target=\"_blank\" >ANZSRC FOR </a> codes to classify Research Topics."},
+	{"id":"r_s_firstName","tip":"Search by researcher first name"},
+	{"id":"r_s_lastName","tip":"Search by researcher last name"},
+	{"id":"r_s_publications.title","tip":"Enter keywords or phrases to search for researchers based on the title of their publications."},
+	{"id":"f_s_research-topic","tip":"Research Link Australia uses <a href=\"https://www.abs.gov.au/statistics/classifications/australian-and-new-zealand-standard-research-classification-anzsrc/latest-release#background-and-review\" target=\"_blank\" >ANZSRC FOR </a> codes to classify Research Topics."},
+	{"id":"f_s_status","tip":"Search by fundingstatus"},
+	{"id":"c_s_research-topic","tip":"Research Link Australia uses <a href=\"https://www.abs.gov.au/statistics/classifications/australian-and-new-zealand-standard-research-classification-anzsrc/latest-release#background-and-review\" target=\"_blank\" >ANZSRC FOR </a> codes to classify Research Topics."},
+	{"id":"c_s_stateCodes","tip":"Search by state location"},
+	{"id":"c_s_type","tip":"This filter references business types defined by the Australian Business Register (ABR). Organisations that do not have an ABR number in RLA are classified as \"Other Organisations\"."},
+	{"id":"funded_activity","tip":"In Research Link Australia (RLA), \"Funded activities\" refer to grants, projects, and other funding for research where funds are transferred"},
+	{"id":"organisation","tip":"Currently, organisations included in RLA are universities, research organisations, and businesses who  are recipient of a funded activity. "},
+	{"id":"researcher","tip":"Currently, researchers included in RLA are those with an ORCID profile.  "},
+	{"id":"publications","tip":"Research Link Australia (RLA) gathers publication data from a person’s ORCID profile, along with other sources like CrossRef and PubMed. While RLA does not aim to list all publications, it highlights recent ones to showcase the researcher’s activities and expertise. For a more comprehensive list, please refer to the researcher’s profile in the top left section. "}
+]
+}

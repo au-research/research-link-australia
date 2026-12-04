@@ -1,0 +1,42 @@
+Research Link Australia (RLA) Portal
+Copyright 2023-2026 Australian Research Data Commons (ARDC)
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product was developed by the Australian Research Data Commons (ARDC),
+https://ardc.edu.au/. The ARDC is enabled by the Australian Government's
+National Collaborative Research Infrastructure Strategy (NCRIS).
+
+-------------------------------------------------------------------------------
+Third-party components
+-------------------------------------------------------------------------------
+
+This product includes the following third-party software, distributed under
+their own licences:
+
+- Bootstrap 5.3.2 (static/js/bootstrap.bundle.min.js, static/sass/bootstrap)
+  Copyright 2011-2023 The Bootstrap Authors. MIT License.
+  https://getbootstrap.com/
+
+- D3 7.8.5 (static/js/d3.min.js)
+  Copyright 2010-2023 Mike Bostock. ISC License.
+  https://d3js.org/
+
+- jQuery 1.7.2 (static/js/jquery/1.7.2_jquery.js) and jQuery 3.7.1 (in
+  static/js/vendor.js). Copyright OpenJS Foundation and other contributors.
+  MIT License. https://jquery.com/
+
+- Tippy.js 6.3.7 and Popper (in static/js/vendor.js)
+  Copyright 2017-2021 atomiks; Copyright 2019 Federico Zivolo. MIT License.
+  https://atomiks.github.io/tippyjs/
+
+- Font Awesome Free 6.7.2 (static/css/fontawesome, static/css/webfonts)
+  Copyright 2024 Fonticons, Inc. Icons: CC BY 4.0; fonts: SIL OFL 1.1;
+  code: MIT License. https://fontawesome.com/license/free
+
+- Clicky Menus (static/js/clicky-menus.js, css/clicky-menus.css)
+  by Mark Root-Wiley. MIT License. https://github.com/mrwweb/clicky-menus
+
+Logos and trademarks in static/images (including those of ARDC, NCRIS, ORCID,
+Google Scholar, LinkedIn, Scopus and partner organisations) belong to their
+respective owners and are not covered by the Apache License.

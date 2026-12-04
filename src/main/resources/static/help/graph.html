@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Graph Help</title>
+</head>
+<body>
+<h3>Overview</h3>
+<p>The example below shows a typical graph visualisation in the HDA portal, showcasing various types of vertices interconnected through specific relationships. The dataset that's currently being viewed is highlighted for easy identification. At the top-right side of the visualisation, you'll find multiple operational buttons to interact with. To explore the graph further, you can double-click on any vertex or hover your cursor over them. This documentation provides an introduction to the different types of vertices, the information accessible through the graph, and various methods to interact with it.</p>
+<p><img src="../images/help/graph/hda_graph.png" alt=""></p>
+
+<hl></hl>
+<h3>Type of Vertices</h3>
+<table class="table table-bordered table-responsive">
+  <thead>
+  <tr>
+    <th>Node</th>
+    <th>Description</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr>
+    <td><img src="../images/help/graph/dataset.png" alt=""></td>
+    <td>A health dataset</td>
+  </tr>
+  <tr>
+    <td><img src="../images/help/graph/person.png" alt=""></td>
+    <td>Person</td>
+  </tr>
+  <tr>
+    <td><img src="../images/help/graph/group.png" alt=""></td>
+    <td>Organisation/institution or group of people.</td>
+  </tr>
+  <tr>
+    <td><img src="../images/help/graph/publication.png" alt=""></td>
+    <td>A Publication
+      A publication vertex usually refers to the study related to a given health dataset.
+    </td>
+  </tr>
+  <tr>
+    <td><img src="../images/help/graph/primary_vertex.png" alt=""></td>
+    <td>Primary vertex.
+      This is the vertex representing the health dataset being viewed in Health Data Australia. It is highlighted with a grey ring around it.</td>
+  </tr>
+  <tr>
+    <td><img src="../images/help/graph/cluster.png" alt=""></td>
+    <td>
+      A Cluster.
+      Clusters are an aggregation of single vertices. A cluster is created when there are more than 20 single vertices of the same type with the same relationship to a given vertex. The count of vertices in the cluster is shown on the icon.</td>
+  </tr>
+  </tbody>
+</table>
+<p style="font-size:small; color:grey"><i>
+  Note: Vertices can represent objects which do not exist as a record in Health Data Australia e.g. a publication vertex representing a related study</i>
+</p>
+
+<h3>Expand and Collapse the Graph Visualisation</h3>
+<p>By default, the graph visualisation is collapsed for a more concise page view. To expand the graph visualisation, simply hover the cursor on the graph visualisation section, and you will see a pop-out message saying "Click to explore relationships graph". Your cursor will also transform into a hand shape. By clicking anywhere on the graph, it will expand to display the vertices and relationships.</p>
+<p><img src="../images/help/graph/hda_graph_div.png" alt=""></p>
+<p>To collapse the graph visualisation, simply click the round orange button with a bi-directional arrow at the bottom-right corner.</p>
+
+<h3>Repositioning the graph</h3>
+<p>To reposition the graph to any desired position:</p>
+<ol>
+  <li>Click and hold your left mouse button down on any white area of the graph canvas.</li>
+  <li>Drag the canvas to the desired position.</li>
+  <li>Release the left mouse button.</li>
+</ol>
+<p>You can also click the Fit-to-Window button to centre the entire graph and ensure that it fits perfectly within the window.
+  To remove all the changes and reset the graph, click the Reset button.</p>
+
+<h3>Zooming in &amp; out</h3>
+<p>If you have a mouse with a scroll wheel, you can use it to zoom the graph view in and out. The graph will zoom in and out from the location of the mouse pointer, allowing you to zoom into specific parts of the graph by positioning your pointer over the area of interest and then scrolling.</p>
+<p>If you don't have a mouse with a scroll wheel, you can still zoom the graph view in and out using the zoom buttons. Use this method in combination with the 'Repositioning the graph' instructions to achieve the desired view.</p>
+
+
+<h3>Highlight a vertex's relationships</h3>
+<p>To highlight a vertex's relationships, simply hover your mouse pointer over the vertex. This will grey out any vertices which are not directly related.</p>
+<p><img src="../images/help/graph/hda_graph_rel_highlight.png" alt=""></p>
+
+<h3>Expanding a vertex's relationships</h3>
+<p>Single non-primary vertices often have relationships to vertices that are not directly related to the primary vertex (the record being viewed in Health Data Australia) and are therefore not initially displayed in the graph view.  To load additional relationships, double-click on a single vertex. A processing icon will be displayed while the system attempts to load any additional relationships. If no relationships exist for the clicked vertex the current graph view will simply refresh.</p>
+
+<h3>Viewing the type and title of a single vertex</h3>
+<p>To view a vertex's type and title, hover your cursor over the vertex.  This action will trigger a tooltip displaying the respective values. Where a health dataset exists in Health Data Australia, the title of the vertex will be displayed as a hyperlink. Simply click the link to view the information about the dataset in HDA.</p>
+<p><img src="../images/help/graph/hda_graph_single_vertex.png" alt=""></p>
+<p>The tooltip for the related study vertex also includes a hyperlink. The difference is that clicking on this link will redirect you to an external page outside of HDA, where you can view detailed information about the study.</p>
+<p>For other types of related objects in the graph, such as person and organisation record types, only the name of the record will be shown in the tooltip.</p>
+<img src="../images/help/graph/hda_graph_single_vertex_group.png" alt="">
+
+<h3>Viewing the relationships between vertices</h3>
+<p>To view the relationships between 2 vertices, hover your mouse pointer over the connector. This will display a tooltip with the relationships.</p>
+<p>If the text on the connector says "multiple," it indicates that the two vertices are linked through more than one relation. An example is provided below to illustrate the relationships between an organisation and a dataset. In this case, the dataset is both funded by and available through the organisation it points to.</p>
+<img src="../images/help/graph/hda_graph_rel.png" alt="">
+</body>
+</html>

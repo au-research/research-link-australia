@@ -1,0 +1,1064 @@
+ANZSRC Field Codes,Field Name
+21,Science—General
+22,Social Sciences, Humanities And Arts—General
+23,Mathematical Sciences
+2301,Mathematics
+230101,Mathematical Logic, Set Theory, Lattices And Combinatorics
+230102,Number Theory And Field Theory
+230103,Rings And Algebras
+230104,Category Theory, K Theory, Homological Algebra
+230105,Group Theory And Generalisations (Incl. Topological Groups And Lie
+230106,Real And Complex Functions
+230107,Differential, Difference And Integral Equations
+230108,Harmonic And Fourier Analysis
+230109,Functional Analysis
+230110,Calculus Of Variations And Control Theory
+230111,Geometry
+230112,Topology And Manifolds
+230113,Dynamical Systems
+230114,Functions Of Several Complex Variables
+230115,Approximation Theory
+230116,Numerical Analysis
+230117,Operations Research
+230118,Optimisation
+230119,Systems Theory And Control
+230199,Mathematics Not Elsewhere Classified
+2302,Statistics
+230201,Probability Theory
+230202,Stochastic Analysis And Modelling
+230203,Statistical Theory
+230204,Applied Statistics
+230299,Statistics Not Elsewhere Classified
+2399,Other Mathematical Sciences
+239901,Biological Mathematics
+239902,Actuarial Mathematics
+239903,Risk Theory
+239904,Theory Of Graduation
+239999,Mathematical Sciences Not Elsewhere Classified
+24,Physical Sciences
+2401,Astronomical Sciences
+240101,Astronomy And Astrophysics
+240102,Cosmic Ray Physics
+240199,Astronomical Sciences Not Elsewhere Classified
+2402,Theoretical And Condensed Matter Physics
+240201,Theoretical Physics
+240202,Condensed Matter Physics—Structural Properties
+240203,Condensed Matter Physics - Electronic and Magnetic Properties; Superconductivity
+240204,Condensed Matter Physics—Other
+2403,Atomic and Molecular Physics; Nuclear and Particle Physics; Plasma Physics
+240301,Atomic And Molecular Physics
+240302,Nuclear And Particle Physics
+240303,Plasmas And Electrical Discharges
+240304,Other Plasma Physics
+2404,Optical Physics
+240401,Optics And Opto-Electronic Physics
+240402,Quantum Optics And Lasers
+240499,Optical Physics Not Elsewhere Classified
+2405,Classical Physics
+240501,Acoustics And Acoustical Devices; Waves
+240502,Fluid Physics
+240503,Thermodynamics And Statistical Physics
+240504,Electrostatics And Electrodynamics
+240599,Classical Physics Not Elsewhere Classified
+2499,Other Physical Sciences
+249901,Biophysics
+249902,Medical Physics
+249903,Instruments And Techniques
+249999,Physical Sciences Not Elsewhere Classified
+25,Chemical Sciences
+2501,Physical Chemistry (Incl. Structural)
+250101,Chemical Thermodynamics And Energetics
+250102,Chemistry Of Catalysis
+250103,Colloid And Surface Chemistry
+250104,Chemical Spectroscopy
+250105,Structural Chemistry
+250106,Mechanisms Of Reactions
+250107,Electrochemistry
+250199,Physical Chemistry Not Elsewhere Classified
+2502,Inorganic Chemistry
+250201,Transition Metal Chemistry
+250202,Main Group Metal Chemistry
+250203,Solid State Chemistry
+250204,Bioinorganic Chemistry
+250205,Non-Metal Chemistry
+250206,F-Block Chemistry
+250299,Inorganic Chemistry Not Elsewhere Classified
+2503,Organic Chemistry
+250301,Organic Chemical Synthesis
+250302,Biological And Medical Chemistry
+250303,Physical Organic Chemistry
+250399,Organic Chemistry Not Elsewhere Classified
+2504,Analytical Chemistry
+250401,Separation Science
+250402,Analytical Spectrometry
+250403,Electroanalytical Chemistry
+250404,Flow Analysis
+250405,Sensor (Chemical And Bio-) Technology
+250406,Immunological And Bioassay Methods
+250407,Other Instrumental Methods
+250408,Chemometrics
+250409,Quality Assurance, Traceability And Metrological Chemistry
+250499,Analytical Chemistry Not Elsewhere Classified
+2505,Macromolecular Chemistry
+250501,Synthesis Of Macromolecules
+250502,Physical Chemistry Of Macromolecules
+250503,Characterisation Of Macromolecules
+250504,Polymerisation Mechanisms
+250599,Macromolecular Chemistry Not Elsewhere Classified
+2506,Theoretical And Computational Chemistry
+250601,Quantum Chemistry
+250602,Statistical Mechanics
+250603,Reaction Kinetics And Dynamics
+250604,Radiation And Matter
+250605,Theory Of Materials
+250606,Macromolecular Design
+250699,Theoretical And Computational Chemistry Not Elsewhere Classified
+2599,Other Chemical Sciences
+259901,Organometallic Chemistry
+259902,Environmental Chemistry (Incl. Atmospheric Chemistry)
+259903,Industrial Chemistry
+259904,Supramolecular Chemistry
+259999,Chemical Sciences Not Elsewhere Classified
+26,Earth Sciences
+2601,Geology
+260101,Mineralogy And Crystallography
+260102,Igneous And Metamorphic Petrology
+260103,Vulcanology
+260104,Sedimentology
+260105,Petroleum Geology
+260106,Ore Deposit Petrology
+260107,Structural Geology
+260108,Geotectonics
+260109,Geochronology
+260110,Biostratigraphy
+260111,Other Stratigraphy (Incl. Sequence Stratigraphy)
+260112,Palaeontology
+260113,Palynology
+260114,Geomorphology
+260115,Glaciology
+260199,Geology Not Elsewhere Classified
+2602,Geophysics
+260201,Gravity
+260202,Geomagnetism
+260203,Electromagnetism
+260204,Petrophysics
+260205,Explosion Seismology
+260206,Earthquake Seismology
+260207,Radiometrics
+260299,Geophysics Not Elsewhere Classified
+2603,Geochemistry
+260301,Geochronology And Isotope Geochemistry
+260302,Exploration Geochemistry
+260303,Organic Geochemistry Not Elsewhere Classified
+260304,Inorganic Geochemistry Not Elsewhere Classified
+260399,Geochemistry Not Elsewhere Classified
+2604,Oceanography
+260401,Biological Oceanography
+260402,Chemical Oceanography
+260403,Physical Oceanography
+260499,Oceanography Not Elsewhere Classified
+2605,Hydrology
+260501,Groundwater Hydrology
+260502,Surfacewater Hydrology
+260599,Hydrology Not Elsewhere Classified
+2606,Atmospheric Sciences
+260601,Meteorology
+260602,Climatology (Incl. Palaeoclimatology)
+260603,Ionospheric And Magnetospheric Physics
+260699,Atmospheric Sciences Not Elsewhere Classified
+2699,Other Earth Sciences
+269901,Physical Geography
+269999,Earth Sciences Not Elsewhere Classified
+27,Biological Sciences
+2701,Biochemistry And Cell Biology
+270101,Analytical Biochemistry
+270102,Cell Metabolism
+270103,Protein Targeting And Signal Transduction
+270104,Membrane Biology
+270105,Cellular Interactions (Incl. Adhesion, Matrix, Cell Wall)
+270106,Cell Development (Incl. Cell Division And Apoptosis)
+270107,Cell Neurochemistry
+270108,Enzymes
+270199,Biochemistry And Cell Biology Not Elsewhere Classified
+2702,Genetics
+270201,Gene Expression
+270202,Genome Structure
+270203,Population And Ecological Genetics
+270204,Anthropological Genetics
+270205,Genetic Development (Incl. Sex Determination)
+270206,Genetic Immunology
+270207,Quantitative Genetics
+270208,Molecular Evolution
+270209,Meiosis And Recombination
+270210,Neurogenetics
+270299,Genetics Not Elsewhere Classified
+2703,Microbiology
+270301,Bacteriology
+270302,Archaebacteriology
+270303,Virology
+270304,Infectious Agents
+270305,Mycology
+270306,Microbial Genetics
+270307,Microbial Ecology
+270308,Microbial Systematics, Taxonomy And Phylogeny
+270399,Microbiology Not Elsewhere Classified
+2704,Botany
+270401,Plant Systematics, Taxonomy And Phylogeny
+270402,Plant Physiology
+270403,Plant Pathology
+270404,Phycology
+270499,Botany Not Elsewhere Classified
+2705,Zoology
+270501,Animal Systematics, Taxonomy And Phylogeny
+270502,Neurobiology
+270503,Animal Anatomy And Histology
+270504,Invertebrate Biology
+270599,Zoology Not Elsewhere Classified
+2706,Physiology
+270601,Animal Physiology—Biophysics
+270602,Animal Physiology—Cell
+270603,Animal Physiology—Systems
+270604,Comparative Physiology
+270699,Physiology Not Elsewhere Classified
+2707,Ecology And Evolution
+270701,Freshwater Ecology
+270702,Marine And Estuarine Ecology (Incl. Marine Ichthyology)
+270703,Terrestrial Ecology
+270704,Landscape Ecology
+270705,Palaeoecology
+270706,Life Histories (Incl. Population Ecology)
+270707,Sociobiology And Behavioural Ecology
+270708,Conservation And Biodiversity
+270709,Biogeography
+270799,Ecology And Evolution Not Elsewhere Classified
+2708,Biotechnology
+270801,Gene Therapy
+270802,Diagnostic Applications
+270803,Transgenesis
+270804,Genetic Technologies: Transformation, Site-Directed Mutagenesis, Etc.
+270805,Genetic Engineering And Enzyme Technology
+270899,Biotechnology Not Elsewhere Classified
+2799,Other Biological Sciences
+279901,Global Change Biology
+279999,Biological Sciences Not Elsewhere Classified
+28,Information, Computing And Communication Sciences
+2801,Information Systems
+280101,Information Systems Organisation
+280102,Information Systems Management
+280103,Information Storage, Retrieval And Management
+280104,Computer-Human Interaction
+280105,Interfaces And Presentation (Excl. Computer-Human Interaction)
+280106,Interorganisational Information Systems
+280107,Global Information Systems
+280108,Database Management
+280109,Decision Support And Group Support Systems
+280110,Systems Theory
+280111,Conceptual Modelling
+280112,Information Systems Development Methodologies
+280199,Information Systems Not Elsewhere Classified
+2802,Artificial Intelligence And Signal And Image Processing
+280201,Expert Systems
+280202,Computer Graphics
+280203,Image Processing
+280204,Signal Processing
+280205,Text Processing
+280206,Speech Recognition
+280207,Pattern Recognition
+280208,Computer Vision
+280209,Intelligent Robotics
+280210,Simulation And Modelling
+280211,Virtual Reality And Related Simulation
+280212,Neural Networks, Genetic Alogrithms And Fuzzy Logic
+280213,Other Artificial Intelligence
+2803,Computer Software
+280301,Programming Techniques
+280302,Software Engineering
+280303,Programming Languages
+280304,Operating Systems
+280305,Multimedia Programming
+280399,Computer Software Not Elsewhere Classified
+2804,Computation Theory And Mathematics
+280401,Analysis Of Algorithms And Complexity
+280402,Mathematical Logic And Formal Languages
+280403,Logics And Meanings Of Programs
+280404,Numerical Analysis
+280405,Discrete Mathematics
+280406,Mathematical Software
+280499,Computation Theory And Mathematics Not Elsewhere Classified
+2805,Data Format
+280501,Data Structures
+280502,Data Storage Representations
+280503,Files
+280504,Data Encryption
+280505,Data Security
+280506,Coding And Information Theory
+280599,Data Format Not Elsewhere Classified
+2899,Other Information, Computing And Communication Sciences
+289999,Other Information, Computing And Communication Sciences
+29,Engineering And Technology
+2901,Industrial Biotechnology And Food Sciences
+290101,Fermentation, Biotechnology And Industrial Microbiology
+290102,Food Engineering
+290103,Food Processing
+290104,Other Food Sciences
+290105,Other Industrial Biotechnology
+2902,Aerospace Engineering
+290201,Aerodynamics
+290202,Flight Dynamics
+290203,Aerospace Structures
+290204,Aircraft Performance
+290205,Flight Control Systems
+290206,Aerospace Electrical Systems
+290207,Satellite, Space Vehicle And Missile Design
+290299,Aerospace Engineering Not Elsewhere Classified
+2903,Manufacturing Engineering
+290301,Robotics And Mechatronics
+290302,Flexible Manufacturing Systems
+290303,Cad/Cam Systems
+290304,Control Engineering
+290305,Welding Technology
+290306,Textile Technology
+290307,Printing Technology
+290308,Packaging, Storage And Transportation
+290309,Safety And Quality
+290399,Manufacturing Engineering Not Elsewhere Classified
+2904,Automotive Engineering
+290401,Automotive Engineering
+2905,Mechanical And Industrial Engineering
+290501,Mechanical Engineering
+290502,Industrial Engineering
+2599012906,Chemical Engineering
+290601,Chemical Engineering Design
+290602,Process Control And Simulation
+290603,Membrane And Separation Technologies
+290699,Chemical Engineering Not Elsewhere Classified
+2907,Resources Engineering
+290701,Mining Engineering
+290702,Mineral Processing
+290703,Petroleum And Reservoir Engineering
+290704,Geomechanics
+290799,Resources Engineering Not Elsewhere Classified
+2908,Civil Engineering
+290801,Structural Engineering
+290802,Water And Sanitary Engineering
+290803,Transport Engineering
+290804,Construction Engineering
+290805,Geotechnical Engineering
+290899,Civil Engineering Not Elsewhere Classified
+2909,Electrical And Electronic Engineering
+290901,Electrical Engineering
+290902,Integrated Circuits
+290903,Other Electronic Engineering
+2910,Geomatic Engineering
+291001,Geodesy
+291002,Surveying
+291003,Photogrammetry And Remote Sensing
+291004,Spatial Information Systems
+291005,Navigation And Position Fixing
+291006,Cartography
+291099,Geomatic Engineering Not Elsewhere Classified
+2911,Environmental Engineering
+291101,Environmental Engineering Modelling
+291102,Bio-Remediation
+291103,Environmental Engineering Design
+291104,Environmental Technologies
+291199,Environmental Engineering Not Elsewhere Classified
+2912,Maritime Engineering
+291201,Naval Architecture
+291202,Ship And Platform Hydrodynamics
+291203,Ship And Platform Structures
+291204,Marine Engineering
+291205,Ocean Engineering
+291206,Special Vehicles
+291299,Maritime Engineering Not Elsewhere Classified
+2913,Metallurgy
+291301,Process Metallurgy
+291302,Physical Metallurgy
+2914,Materials Engineering
+291401,Polymers
+291402,Composite Materials
+291403,Alloy Materials
+291404,Ceramics
+291405,Timber
+291406,Pulp And Paper
+291407,Plastics
+291499,Materials Engineering Not Elsewhere Classified
+2915,Biomedical Engineering
+291501,Clinical Engineering
+291502,Rehabilitation Engineering
+291503,Biomaterials
+291504,Biomechanical Engineering
+291599,Biomedical Engineering Not Elsewhere Classified
+2916,Computer Hardware
+291601,Arithmetic And Logic Structures
+291602,Memory Structures
+291603,Input, Output And Data Devices
+291604,Logic Design
+291605,Processor Architectures
+291699,Computer Hardware Not Elsewhere Classified
+2917,Communications Technologies
+291701,Antenna Technology
+291702,Optical And Photonic Systems
+291703,Digital Systems
+291704,Computer Communications Networks
+291705,Microwave And Millimetrewave Technology
+291706,Broadband Network Technology
+291707,Modem Technology
+291708,Baseband Technology
+291709,Satellite Communications
+291710,Radio Communications And Broadcasting Not Elsewhere Classified
+291799,Communications Technologies Not Elsewhere Classified
+2918,Interdisciplinary Engineering
+291801,Fluidization And Fluid Mechanics
+291802,Heat And Mass Transfer Operations
+291803,Turbulent Flows
+291804,Nanotechnology
+291899,Interdisciplinary Engineering Not Elsewhere Classified
+2999,Other Engineering And Technology
+299901,Agricultural Engineering
+299902,Combustion And Fuel Engineering
+299903,Biosensor Technologies
+299904,Engineering/Technology Instrumentation
+299999,Engineering And Technology Not Elsewhere Classified
+30,Agricultural, Veterinary And Environmental Sciences
+3001,Soil And Water Sciences
+300101,Soil Physics
+300102,Soil Biology
+300103,Soil Chemistry
+300104,Land Capability And Soil Degradation
+300105,Applied Hydrology (Drainage, Flooding, Irrigation, Quality, Etc.)
+300199,Soil And Water Sciences Not Elsewhere Classified
+3002,Crop And Pasture Production
+300201,Plant Biochemistry And Physiology
+300202,Plant Nutrition
+300203,Plant Improvement (Selection, Breeding And Genetic Engineering)
+300204,Plant Protection (Pests, Diseases And Weeds)
+300205,Agronomy
+300206,Post Harvest Technologies (Transportation And Storage)
+300299,Crop And Pasture Production Not Elsewhere Classified
+3003,Horticulture
+300301,Plant Improvement (Selection, Breeding And Genetic Engineering)
+300302,Plant Growth And Development
+300303,Plant Protection (Pests, Diseases And Weeds)
+300304,Post Harvest Technologies
+300305,Oenology And Viticulture
+300399,Horticulture Not Elsewhere Classified
+3004,Animal Production
+300401,Animal Breeding
+300402,Animal Reproduction
+300403,Animal Nutrition
+300404,Animal Husbandry
+300405,Animal Protection (Pests And Pathogens)
+300406,Animal Growth And Development
+300499,Animal Production Not Elsewhere Classified
+3005,Veterinary Sciences
+300501,Veterinary Medicine
+300502,Anaesthesiology And Intensive Care
+300503,Epidemiology
+300504,Immunology
+300505,Anatomy And Physiology
+300506,Pathology
+300507,Microbiology (Excl. Virology)
+300508,Parasitology
+300509,Radiology And Imaging
+300510,Virology
+300511,Surgery
+300512,Pharmacology
+300599,Veterinary Sciences Not Elsewhere Classified
+3006,Forestry Sciences
+300601,Nutrition And Physiology
+300602,Tree Improvement (Selection, Breeding And Genetic Engineering)
+300603,Pests, Health And Diseases
+300604,Management And Environment
+300605,Fire Management
+300606,Agroforestry
+300699,Forestry Sciences Not Elsewhere Classified
+3007,Fisheries Sciences
+300701,Physiology And Genetics
+300702,Pests And Diseases
+300703,Aquaculture
+300704,Ecosystem Studies And Stock Assessment
+300705,Evaluation Of Management Strategies
+300799,Fisheries Sciences Not Elsewhere Classified
+3008,Environmental Sciences
+300801,Environmental Management And Rehabilitation
+300802,Wildlife And Habitat Management
+300803,Natural Resource Management
+300804,Environmental Impact Assessment
+300805,Conservation
+300899,Environmental Sciences Not Elsewhere Classified
+3009,Land, Parks And Agriculture Management
+300901,Farm Management, Rural Management And Agribusiness
+300902,Land And Parks Management
+300903,Sustainable Development
+300999,Land, Parks And Agriculture Management Not Elsewhere Classified
+3099,Other Agricultural, Veterinary And Environmental Sciences
+309901,Fertilisers And Agrochemicals (Application Etc.)
+309902,Education And Extension
+309999,Agricultural, Veterinary And Environmental Sciences Not Elsewhere
+31,Architecture, Urban Environment And Building
+3101,Architecture And Urban Environment
+310101,Architecture
+310102,Heritage And Conservation
+310103,Urban And Regional Planning
+310104,Landscape Planning
+310105,History Of The Built Environment
+310106,Interior And Environmental Design
+310199,Architecture And Urban Environment Not Elsewhere Classified
+3102,Building
+310201,Building Science And Techniques
+310202,Building Construction Management
+310203,Building Construction Economics (Incl. Quantity Surveying)
+310299,Building Not Elsewhere Classified
+3199,Other Architecture, Urban Environment And Building
+319999,Other Architecture, Urban Environment And Building
+32,Medical And Health Sciences
+3201,Medicine—General
+3202,Immunology
+320201,Allergy
+320202,Cellular Immunology
+320203,Humoral Immunology And Immunochemistry
+320204,Immunogenetics
+320205,Transplantation Immunology
+320206,Tumor Immunology
+320207,Autoimmunity
+320299,Immunology Not Elsewhere Classified
+3203,Medical Biochemistry And Clinical Chemistry
+320301,Clinical Chemistry
+320302,Medical Biochemistry: Carbohydrates
+320303,Medical Biochemistry: Lipids
+320304,Medical Biochemistry: Nucleic Acids
+320305,Medical Biochemistry: Proteins And Peptides
+320306,Medical Biochemistry: Phospholipids
+320307,Medical Biochemistry: Other
+3204,Medical Microbiology
+320401,Medical Bacteriology
+320402,Medical Virology
+320403,Medical Infection Agents (Incl. Prions)
+320404,Medical Mycology
+320405,Medical Parasitology
+320499,Medical Microbiology Not Elsewhere Classified
+3205,Pharmacology And Pharmaceutical Sciences
+320501,Pharmaceutical Sciences And Pharmacy
+320502,Basic Pharmacology
+320503,Clinical Pharmacology And Therapeutics
+320504,Toxicology (Incl. Clinical Toxicology)
+320599,Pharmacology Not Elsewhere Classified
+3206,Medical Physiology
+320601,Human Biophysics
+320602,Cell Physiology
+320603,Systems Physiology
+320699,Medical Physiology Not Elsewhere Classified
+3207,Neurosciences
+320701,Autonomic Nervous System
+320702,Central Nervous System
+320703,Peripheral Nervous System
+320704,Cellular Nervous System
+320705,Sensory Systems
+320799,Neurosciences Not Elsewhere Classified
+3208,Dentistry
+320801,Oral Surgery
+320802,Dentistry Support
+320803,Dental Technology
+320804,Dental Therapy
+320899,Dentistry Not Elsewhere Classified
+3209,Optometry
+320901,Optical Technology
+320999,Optometry Not Elsewhere Classified
+3210,Clinical Sciences
+321001,Anaesthesiology
+321002,Dermatology
+321003,Cardiology (Incl. Cardiovascular Diseases)
+321004,Endocrinology
+321005,Fetal Development And Medicine
+321006,Gastroenterology And Hepatology
+321007,Geriatrics And Gerontology
+321008,Haematology
+321009,Intensive Care
+321010,Infectious Diseases
+321011,Medical Genetics
+321012,Nephrology And Urology
+321013,Neurology And Neuromuscular Diseases
+321014,Obstetrics And Gynaecology
+321015,Oncology And Carcinogenesis
+321016,Opthalmology And Vision Science
+321017,Orthopaedics
+321018,Otorhinolaryngology
+321019,Paediatrics
+321020,Pathology
+321021,Psychiatry
+321022,Radiology And Organ Imaging
+321023,Radiotherapy And Nuclear Medicine
+321024,Rehabilitation And Therapy: Occupational And Physical
+321025,Rehabilitation And Therapy: Hearing And Speech
+321026,Reproduction
+321027,Respiratory Diseases
+321028,Rheumatology And Arthritis
+321029,Surgery
+321030,Venereology
+321099,Clinical Sciences Not Elsewhere Classified
+3211,Nursing
+321101,Midwifery
+321102,Clinical Nursing: Primary (Preventative)
+321103,Clinical Nursing: Secondary (Acute Care)
+321104,Clinical Nursing: Tertiary (Rehabilitative)
+321105,Mental Health Nursing
+321106,Aged Care Nursing
+321199,Nursing Not Elsewhere Classified
+3212,Public Health And Health Services
+321201,Environmental And Occupational Health And Safety
+321202,Epidemiology
+321203,Health Information Systems (Incl. Surveillance)
+321204,Mental Health
+321205,Nutrition And Dietetics
+321206,Preventive Medicine
+321207,Indigenous Health
+321208,Primary Health Care
+321209,Family Care
+321210,Community Child Health
+321211,Residential Client Care
+321212,Care For Disabled
+321213,Human Bioethics
+321214,Health And Community Services
+321215,Health Care Administration
+321216,Health Promotion
+321217,Health Counselling
+321299,Public Health And Health Services Not Elsewhere Classified
+3213,Complementary/Alternative Medicine
+321301,Oriental Medicine And Treatments
+321302,Chiropractic
+321303,Naturopathy
+321399,Complementary/Alternative Medicine Not Elsewhere Classified
+3214,Human Movement And Sports Science
+321401,Exercise Physiology
+321402,Biomechanics
+321403,Motor Control
+321404,Sport And Exercise Psychology
+321405,Sports Medicine
+321499,Human Movement And Sports Science Not Elsewhere Classified
+3299,Other Medical And Health Sciences
+329901,Podiatry
+329902,Medical Biotechnology
+329903,Therapies And Therapeutic Technology
+329999,Medical And Health Sciences Not Elsewhere Classified
+33,Education
+3301,Education Studies
+330101,Educational Psychology
+330102,History And Philosophy Of Education
+330103,Sociology Of Education
+330104,Educational Policy, Administration And Management
+330105,Educational Counselling
+330106,Comparative Education
+330107,Educational Technology And Media
+330108,Special Education
+330109,Assessment And Evaluation
+330199,Education Studies Not Elsewhere Classified
+3302,Curriculum Studies
+330201,Curriculum Studies: English Education
+330202,Curriculum Studies: Mathematics Education
+330203,Curriculum Studies: Science Education
+330204,Curriculum Studies: Economics, Commerce, Management And
+330205,Curriculum Studies: Other Social Sciences, Humanities And Arts
+330206,Curriculum Theory And Development
+330299,Curriculum Studies Not Elsewhere Classified
+3303,Professional Development Of Teachers
+330301,Teacher Education: Early Childhood
+330302,Teacher Education: Primary
+330303,Teacher Education: Secondary
+330304,Teacher Education: Vocational Education And Training
+330305,Teacher Education: Higher Education
+330306,Teacher Education: Special Education
+330307,Teacher Education: Nursing And Health
+330399,Professional Development Of Teachers Not Elsewhere Classified
+3399,Other Education
+339999,Other Education
+34,Economics
+3401,Economic Theory
+340101,Microeconomic Theory
+340102,Macroeconomic Theory
+340103,Mathematical Economics
+340199,Economic Theory Not Elsewhere Classified
+3402,Applied Economics
+340201,Agricultural Economics
+340202,Environment And Resource Economics
+340203,Finance Economics
+340204,Health Economics
+340205,Industry Economics And Industrial Organisation
+340206,International Economics And International Finance
+340207,Labour Economics
+340208,Macroeconomics (Incl. Monetary And Fiscal Theory)
+340209,Public Sector Economics
+340210,Welfare Economics
+340211,Transport Economics
+340212,Economic Geography
+340213,Economic Development And Growth
+340214,Urban And Regional Economics
+340299,Applied Economics Not Elsewhere Classified
+3403,Economic History And History Of Economic Thought
+340301,Economic History
+340302,History Of Economic Thought
+3404,Econometrics
+340401,Economic Models And Forecasting
+340402,Econometric And Statistical Methods
+340403,Time-Series Analysis
+340404,Cross-Sectional Analysis
+340405,Panel Data Analysis
+340499,Econometrics Not Elsewhere Classified
+3499,Other Economics
+349901,Political Economy
+349902,Comparative Economic Systems
+349999,Economics Not Elsewhere Classified
+35,Commerce, Management, Tourism And Services
+3501,Accounting, Auditing And Accountability
+350101,Financial Accounting
+350102,Management Accounting
+350103,Auditing And Accountability
+350104,Taxation
+350105,Bookkeeping
+350106,International Accounting
+350107,Other Accounting
+3502,Business And Management
+350201,Human Resources Management
+350202,Business Information Systems (Incl. Data Processing)
+350203,Industrial Relations
+350204,Marketing And Market Research
+350205,Sales And Distribution
+350206,Advertising And Public Relations
+350207,Office Services
+350208,Organisational Planning And Management
+350209,Small Business Management
+350210,Quality Management
+350211,Innovation And Technology Management
+350212,International Business
+350213,Electronic Commerce
+350299,Business And Management Not Elsewhere Classified
+3503,Banking, Finance And Investment
+350301,Finance
+350302,Financial Econometrics
+350303,Financial Institutions (Incl. Banking)
+350304,Insurance Studies
+350399,Banking, Finance And Investment Not Elsewhere Classified
+3504,Transportation
+350401,Aeronautical Transportation
+350402,Aircrew Training
+350403,Nautical Transportation
+350404,Marine Crew Training
+350405,Road And Rail Transportation
+350499,Transportation Not Elsewhere Classified
+3505,Tourism
+350501,Tourism Policy And Planning
+350502,Tourism Resource Appraisal
+350503,Impacts Of Tourism
+350504,Tourist Behaviour
+350505,Tourism Economics
+350506,Tourism Forecasting
+350507,Tourism Management
+350508,Tourism Marketing
+350599,Tourism Not Elsewhere Classified
+3506,Services
+350601,Hospitality Management
+350602,Food And Hospitality Services
+350603,Real Estate And Valuation
+350604,Professional Services (Legal, Management Consulting, Etc.)
+350605,Other Retail Services
+350606,Wholesale Services
+350699,Services Not Elsewhere Classified
+3599,Other Commerce, Management, Tourism And Services
+359999,Other Commerce, Management, Tourism And Services
+36,Policy And Political Science
+3601,Political Science
+360101,Australian Government And Politics
+360102,Comparative Government And Politics
+360103,Federalism And Intergovernmental Relations
+360104,Political Theory And Political Philosophy
+360105,International Relations
+360199,Political Science Not Elsewhere Classified
+3602,Policy And Administration
+360201,Public Policy
+360202,Public Administration
+360203,Research, Science And Technology Policy
+360204,Defence Studies
+360299,Policy And Administration Not Elsewhere Classified
+3699,Other Policy And Political Science
+369999,Other Policy And Political Science
+37,Studies In Human Society
+3701,Sociology
+370101,Social Theory
+370102,Social Policy And Planning
+370103,Race And Ethnic Relations
+370104,Urban Sociology And Community Studies
+370105,Applied Sociology, Program Evaluation And Social Impact Assessment
+370106,Sociological Methodology And Research Methods
+370107,Social Change
+370199,Sociology Not Elsewhere Classified
+3702,Social Work
+370201,Clinical Social Work Practice
+370202,Social Program Evaluation
+370203,Social Policy
+370204,Counselling, Welfare And Community Services
+370299,Social Work Not Elsewhere Classified
+3703,Anthropology
+370301,Biological (Physical) Anthropology
+370302,Social And Cultural Anthropology
+370303,Linguistic Anthropology
+370399,Anthropology Not Elsewhere Classified
+3704,Human Geography
+370401,Urban And Regional Studies
+370402,Social And Cultural Geography
+370403,Recreation And Leisure Studies
+370499,Human Geography Not Elsewhere Classified
+3705,Demography
+370501,Population Trends And Policies
+370502,Migration
+370503,Fertility
+370504,Family And Household Studies
+370599,Demography Not Elsewhere Classified
+3706,History And Philosophy Of Science And Medicine
+370601,History And Philosophy Of Science And Technology
+370602,Sociology And Social Studies Of Science And Technology
+370603,History And Philosophy Of Medicine
+370699,History And Philosophy Of Science And Medicine Not Elsewhere
+3799,Other Studies In Human Society
+379901,Gender Specific Studies
+379902,Aboriginal Studies
+379999,Studies In Human Society Not Elsewhere Classified
+38,Behavioural And Cognitive Sciences
+3801,Psychology
+380101,Sensory Processes, Perception And Performance
+380102,Learning, Memory, Cognition And Language
+380103,Biological Psychology (Neuropsychology, Psychopharmacology, Physiological Psychology)
+380104,Personality, Abilities And Assessment
+380105,Social And Community Psychology
+380106,Developmental Psychology And Ageing
+380107,Health, Clinical And Counselling Psychology
+380108,Industrial And Organisational Psychology
+380109,Psychological Methodology, Design And Analysis
+380199,Psychology Not Elsewhere Classified
+3802,Linguistics
+380201,Applied Linguistics And Educational Linguistics
+380202,Computational Linguistics
+380203,Discourse And Pragmatics
+380204,Laboratory Phonetics And Speech Science
+380205,Language In Culture And Society (Sociolinguistics)
+380206,Language In Time And Space (Incl. Historical Linguistics, Dialectology)
+380207,Linguistic Structures (Incl. Grammar, Phonology, Lexicon, Semantics)
+380208,Lexicography
+380299,Linguistics Not Elsewhere Classified
+3803,Cognitive Science
+380301,Philosophy Of Cognition
+380302,Linguistic Processes (Incl. Speech Production And Comprehension)
+380303,Computer Perception, Memory And Attention
+380304,Neurocognitive Patterns And Neural Networks
+380305,Knowledge Representation And Machine Learning
+380306,Planning And Problem Solving
+380399,Cognitive Science Not Elsewhere Classified
+3899,Other Behavioural And Cognitive Sciences
+389999,Other Behavioural And Cognitive Sciences
+39,Law, Justice And Law Enforcement
+3901,Law
+390101,Administrative Law
+390102,Comparative Law
+390103,Constitutionalism And Constitutional Law
+390104,Commercial And Contract Law
+390105,Corporations And Associations Law
+390106,Criminal Law
+390107,Environmental And Natural Resources Law
+390108,Family Law
+390109,Civil Law
+390110,Indigenous Law
+390111,International Law
+390112,Law And Literature
+390113,Legal History
+390114,Intellectual Property
+390115,Property Law And Conveyancing (Excl. Intellectual Property)
+390116,Labour Law
+390117,Tort Law
+3901,Law Continued
+390118,Taxation Law
+390119,Equity Law
+390120,Trust Law
+390199,Law Not Elsewhere Classified
+3902,Professional Development Of Law Practitioners
+390201,Legal Practice
+390202,Adjudication
+390203,Legal Education
+390204,Professional Ethics
+390299,Professional Development Of Law Practitioners Not Elsewhere
+3903,Justice And Legal Studies
+390301,Justice Systems And Administration
+390302,Jurisprudence And Legal Theory
+390303,Human Rights
+390304,Counselling And Mediation Services
+390305,Law And Society
+390399,Justice And Legal Studies Not Elsewhere Classified
+3904,Law Enforcement
+390401,Criminology
+390402,Evidence And Procedure
+390403,Police Administration, Procedures And Practice
+390404,Detection And Prevention Of Crime; Security Services
+390405,Correctional Theory And Services; Penology
+390499,Law Enforcement Not Elsewhere Classified
+3999,Other Law, Justice And Law Enforcement
+399901,History And Philosophy Of Law And Justice
+399999,Law, Justice And Law Enforcement Not Elsewhere Classified
+40,Journalism, Librarianship And Curatorial Studies
+4001,Journalism, Communication And Media
+400101,Journalism
+400102,Technical Writing
+400103,Professional Creative Writing
+400104,Communication And Media Studies
+400199,Journalism, Communication And Media Not Elsewhere Classified
+4002,Librarianship
+400201,Librarianship
+4003,Curatorial Studies
+400301,Museum Studies
+400302,Archival Studies
+400303,Materials Conservation
+400399,Curatorial Studies Not Elsewhere Classified
+4099,Other Journalism, Librarianship And Curatorial Studies
+409999,Other Journalism, Librarianship And Curatorial Studies
+41,The Arts
+4101,Performing Arts
+410101,Music
+410102,Drama, Theatre And Performance Studies
+410103,Dance
+410104,Indigenous Performing Arts
+410199,Performing Arts Not Elsewhere Classified
+4102,Visual Arts And Crafts
+410201,Graphic Arts
+410202,Fine Arts (Incl. Sculpture And Painting)
+410203,Photography
+410204,Crafts
+410299,Visual Arts And Crafts Not Elsewhere Classified
+4103,Cinema, Electronic Arts And Multimedia
+410301,Film And Video
+410302,Cinema Studies
+410303,Multimedia
+410304,Other Cinema And Electronic Arts
+4104,Design Studies
+410401,Design Theory
+410402,Design Innovation
+410403,Design Studio Practice
+410404,Design Management And Professional Practice
+410405,Design History And Cultural Theory
+410499,Design Studies Not Elsewhere Classified
+4199,Other Arts
+419901,Art History And Appreciation
+419999,The Arts Not Elsewhere Classified
+42,Language And Culture
+4201,Language Studies
+420101,English
+420102,English As A Second Language
+420103,Aboriginal Languages
+420104,Latin
+420105,Greek
+420106,French
+420107,German
+420108,Italian
+420109,Spanish
+420110,Russian
+420111,Other European Languages
+420112,Chinese Languages
+420113,Japanese
+420114,Indonesian Languages
+420115,Malaysian Languages
+420116,Indian Languages
+420117,Korean
+420118,Vietnamese Languages
+420119,Thai Languages
+420120,Other Asian Languages
+420121,Comparative Language Studies
+420122,Oracy And Oral Traditions
+420199,Language Studies Not Elsewhere Classified
+4202,Literature Studies
+420201,British And Irish
+420202,Australian And New Zealand
+420203,North American
+420204,South American
+420205,Latin And Classical Greek
+420206,French
+420207,German
+420208,Italian
+420209,Russian
+420210,Other European
+420211,Chinese
+4202,Literature Studies Continued
+420212,Japanese
+420213,Indonesian
+420214,Indian
+420215,Other Asian
+420216,Comparative Literature Studies
+420217,Textual Transmission And The Material Record
+420218,Literary Theory
+420219,Stylistics
+420220,Folklore, Myth And Mythologies
+420299,Literature Studies Not Elsewhere Classified
+4203,Cultural Studies
+420301,Cultural Policy Studies
+420302,Cultural Theory
+420303,Culture, Gender, Sexuality
+420304,Screen And Media Culture
+420305,Aboriginal Cultural Studies
+420306,Postcolonial And Global Cultural Studies
+420307,Consumption And Everyday Life
+420308,Multicultural, Intercultural And Cross-Cultural Studies
+420399,Cultural Studies Not Elsewhere Classified
+4299,Other Language And Culture
+429999,Other Language And Culture
+43,History And Archaeology
+4301,Historical Studies
+430101,History: Australian
+430102,History: Asian
+430103,History: Pacific
+430104,History: North American
+430105,History: Latin American
+430106,History: African
+430107,History: British
+430108,History: European
+430109,History: Middle Eastern
+430110,History: Classical Greek And Roman
+430111,History: Other
+430112,Biography
+430199,Historical Studies Not Elsewhere Classified
+4302,Archaeology And Prehistory
+430201,Archaeology Of Hunter-Gatherer Societies (Incl. Pleistocene
+430202,Archaeology Of Agricultural And Pastoral Societies
+430203,Archaeology Of Complex Societies: Europe, The Mediterranean And
+430204,Archaeology Of Complex Societies: Asia, Africa, Oceania And The
+430205,Historical Archaeology (Incl. Industrial Archaeology)
+430206,Maritime Archaeology
+430207,Archaeological Science
+430299,Archaeology And Prehistory Not Elsewhere Classified
+4399,Other History And Archaeology
+439999,Other History And Archaeology
+44,Philosophy And Religion
+4401,Philosophy
+440101,Aesthetics
+440102,Epistemology
+440103,Ethical Theory
+440104,Applied Ethics (Incl. Bioethics And Environmental Ethics)
+440105,History Of Philosophy And History Of Ideas
+440106,Logic
+440107,Metaphysics
+440108,Philosophy Of Language
+440109,Philosophy Of Mind (Excl. Cognition)
+440110,Social Philosophy
+440111,Phenomenology
+440112,Hermeneutic Theory
+440113,Comparative Philosophy
+440114,Philosophy Of Action
+440115,Philosophy Of Specific Cultures (E.G. Ancient Greek, Chinese)
+440199,Philosophy Not Elsewhere Classified
+4402,Religion And Religious Traditions
+440201,Hindu Studies
+440202,Buddhist Studies
+440203,Jewish Studies
+440204,Christian Theology (Incl. Biblical Studies And Church History)
+440205,Islamic Studies
+440206,Studies In Other Religious Traditions
+440207,Religion And Society
+440208,Psychology Of Religion
+440209,Philosophy Of Religion
+440299,Religion And Religious Traditions Not Elsewhere Classified
+4499,Other Philosophy And Religion
+449999,Other Philosophy And Religion

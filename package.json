@@ -1,0 +1,52 @@
+{
+  "name": "rla-portal",
+  "scripts": {
+    "watch": "gulp watch",
+    "build": "gulp build",
+    "build-prod": "gulp build --env production",
+    "sass-build": "sass  ./src/main/resources/static/sass/main.scss ./src/main/resources/static/css/main.css",
+    "sass-watch": "gulp sass-watch"
+  },
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@fortawesome/fontawesome-free": "^6.0.0",
+    "autoprefixer": "^9.8.6",
+    "bootstrap": "5.3.2",
+    "chart.js": "^4.4.0",
+    "d3": "^7.8.5",
+    "jquery": "^3.7.1",
+    "postcss-import": "^12.0.1",
+    "tippy.js": "^6.2.6",
+    "yarn": "^1.22.22"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.11.1",
+    "@babel/preset-env": "^7.11.0",
+    "babelify": "^10.0.0",
+    "browser-sync": "^2.29.3",
+    "browserify": "^16.5.2",
+    "fs-extra": "^11.3.0",
+    "gulp": "^4.0.2",
+    "gulp-autoprefixer": "^8.0.0",
+    "gulp-environments": "^1.0.1",
+    "gulp-postcss": "^8.0.0",
+    "gulp-purgecss": "^2.3.0",
+    "gulp-rename": "^2.0.0",
+    "gulp-sass": "^5.1.0",
+    "gulp-size": "^3.0.0",
+    "gulp-sourcemaps": "^2.6.5",
+    "gulp-terser": "^1.3.2",
+    "gulp-uglify": "^3.0.2",
+    "gulp-uglifycss": "^1.1.0",
+    "gulp-watch": "^5.0.1",
+    "sass": "^1.62.0",
+    "uglify": "^0.1.5",
+    "vinyl-buffer": "^1.0.1",
+    "vinyl-source-stream": "^2.0.0"
+  },
+  "version": "1.0.0",
+  "private": true,
+  "main": "gulpfile.js",
+  "author": "Australian Research Data Commons (ARDC)",
+  "description": "Front end of the Research Link Australia (RLA) portal"
+}

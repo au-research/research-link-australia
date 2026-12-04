@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout.html :: layout(~{::title}, ~{::section})}" xmlns="http://www.w3.org/1999/html">
+<head>
+  <meta charset="UTF-8">
+  <title>About | Research Link Australia</title>
+</head>
+<body>
+    <section class="section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a th:href="@{/}">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">About</li>
+                        </ol>
+                    </nav>
+                    <h1 class="page-title">About Research Link Australia</h1>
+                    <h2 class="page-subtitle">Bridging the gap between industry and interconnected academic research, publications, communities, researchers and funding initiatives.</h2>
+                </div>
+                <div class="col-md-6">
+                    <img class="img-fluid" th:src="@{/images/about-header.jpg}" />
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="section bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8">
+                    <p>Research Link Australia is a new service of the <a href="https://ardc.edu.au/" target="_blank">Australian Research Data Commons (ARDC)</a>.
+                        The ARDC is supported by the Australian Government through the National Collaborative Research Infrastructure Strategy Program.</p>
+                    <p class="mb-0">Research Link Australia helps you discover information on research collaboration and research capabilities to enhance connections between academic research, industry applications, and funding initiatives.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="section">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-md-6">
+                    <img class="img-fluid" th:src="@{/images/about-rla.svg}" />
+                </div>
+                <div class="col-md-6 d-flex align-items-center">
+                    <div>
+                        <p><strong>Research Link Australia platform aims to:</strong></p>
+                        <ul class="list-bullet">
+                            <li>improve visibility and connectivity of government initiatives, R&amp;D capability and collaboration opportunities from both publicly funded research organisations and industry/business sectors,</li>
+                            <li>enhance the success of all services and activities that are linking universities and research organisations, businesses, industry and government, through access to richer information.</li>
+                        </ul>
+                        <p class="mb-0">Research Link Australia helps researchers and publicly funded research organisations to find industry partners for translating their research discovery into the development of real world products, or vice versa, to help industry to find research collaborators to enhance their R&amp;D capabilities.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 col-md-8">
+                    <h2>Research Link Australia Development Principles</h2>
+                    <p>The following key principles have shaped and continue to guide the development of the Research Link Australia platform:</p>
+                    <ul class="list-bullet">
+                        <li>Consultative approach: The project team has consulted individuals from universities, government agencies and industry to understand their need and use cases for the platform.</li>
+                        <li>Co-design approach: The project team has organised four workshops to discuss issues related to the platform development such as information governance and standards, sustainability and service models of the platform.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="section bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-md-8">
+                    <p>The project team will continue the above activities and engage stakeholders to get feedback for evolving the platform.</p>
+                    <p>The current platform is a Minimum Viable Product - a Beta version, and will keep being improved further.
+                        Your feedback is important for us to improve the platform and make it useful for you and other intended users.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

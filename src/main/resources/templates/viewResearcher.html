@@ -1,0 +1,324 @@
+<!DOCTYPE HTML>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout.html :: layout(~{::title}, ~{::section})}"
+      xmlns="http://www.w3.org/1999/html">
+
+<head>
+    <title th:text="${researcher.getFullName()} + ' | ARDC Research Link Australia'">ARDC Research Link
+        Australia</title>
+</head>
+
+<body>
+<section class="section">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a th:href="@{/}">Home</a></li>
+                        <li class="breadcrumb-item"><a
+                                th:href="@{/search?target=researcher&ts=true&fq=&filterType=all-fields}">Researchers</a>
+                        </li>
+                        <li class="breadcrumb-item active" aria-current="page"
+                            th:text="${researcher.getFullName()}"></li>
+                    </ol>
+                </nav>
+                <h1 class="page-title text-capitalize" th:text="${researcher.getFullName()}"></h1>
+                <h4 class="text-uppercase text-muted"><i class="fas fa-user"></i> Researcher</h4>
+            </div>
+        </div>
+    </div>
+</section>
+<section>
+    <script th:inline="javascript">
+        const sections = {
+            publication: {
+                data: [[${ researcher.getPublications() }]],
+                term: "Publications",
+                id: "publications",
+                contentId: 'publication-content',
+                paginationId: 'publication-pagination',
+                headerId: "publication-header",
+                cardRenderer: createPublicationCard,
+                searchableKeys: ['title', 'publisher', 'doi'],
+                pageNumber: 0
+            },
+            grant: {
+                data: [[${ researcher.getGrants() }]],
+                term: "Funded Activites",
+                id: 'funding',
+                contentId: 'grant-content',
+                paginationId: 'grant-pagination',
+                headerId: 'grant-header',
+                cardRenderer: createFundingCard,
+                searchableKeys: ["id", "title", "funder"],
+                pageNumber: 0
+            },
+            relatedOrganisation: {
+                data: [[${ researcher.getOrganisations() }]],
+                term: "Organisations",
+                id: 'organisations',
+                contentId: 'related-organisation-content',
+                paginationId: 'related-organisation-pagination',
+                headerId: 'related-organisation-header',
+                cardRenderer: createRelatedOrganisationCard,
+                searchableKeys: ["id", "name"],
+                pageNumber: 0
+            },
+            patent: {
+                data: [[${ researcher.getPatents() }]],
+                term: "Patents",
+                id: 'patents',
+                contentId: 'patent-content',
+                paginationId: 'patent-pagination',
+                headerId: 'patents-header',
+                cardRenderer: createPatentCard,
+                searchableKeys: ["id", "inventionTitles", "lensId"],
+                pageNumber: 0
+            }
+        };
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            initialisePageSections(sections);
+        });
+    </script>
+    <div class="container">
+        <div class="row">
+            <div class="col-12 col-md-4 col-lg-3">
+                <div class="side-panel sticky-md-top">
+                    <div class="card mb-3" th:if="${(researcher.getOrcid() != null and !researcher.getOrcid().isEmpty()) or (researcher.getUrls() != null and !researcher.getUrls().isEmpty()) or researcher.getCurrentOrganisationName().size() > 0}">
+                        <div class="card-body">
+                            <p>
+                                <strong>External Profiles</strong>
+                                <i class="fa fa-info-circle"
+                                   data-bs-toggle="popover" tabindex="0"
+                                   th:attr="data-bs-content=${tooltips.getTooltipForId('f_r_externalProfiles')}"
+                                   data-bs-placement="top" data-bs-trigger="hover focus" data-bs-html="true">
+                                </i>
+                            </p>
+                            <p th:if="${researcher.getOrcid() != null and !researcher.getOrcid().isEmpty()}">
+                                <a th:href="${'https://orcid.org/'+researcher.getOrcid()}" target="_blank">
+                                    ORCID
+                                    <i class="fa fa-external-link-alt"></i>
+                                </a>
+                            </p>
+                            <th:block th:if="${researcher.getUrls() != null and !researcher.getUrls().isEmpty()}">
+                                <th:block th:each="url : ${researcher.getUrls()}">
+                                    <p th:if="${#strings.contains(url, 'www.scopus.com')}">
+                                        <a th:href="${url}" target="_blank">
+                                            Scopus
+                                            <i class="fa fa-external-link-alt"></i>
+                                        </a>
+                                    </p>
+                                    <p th:if="${#strings.contains(url, 'researchers.') or #strings.contains(url, '.edu.au/researchers') or #strings.contains(url, '/profile/')}">
+                                        <a th:href="${url}" target="_blank">
+                                            University Profile
+                                            <i class="fa fa-external-link-alt"></i>
+                                        </a>
+                                    </p>
+                                    <p th:if="${#strings.contains(url, 'scholar.google.com')}">
+                                        <a th:href="${url}" target="_blank">
+                                            Google Scholar
+                                            <i class="fa fa-external-link-alt"></i>
+                                        </a>
+                                    </p>
+                                    <p th:if="${#strings.contains(url, 'www.linkedin.com')}">
+                                        <a th:href="${url}" target="_blank">
+                                            LinkedIn
+                                            <i class="fa fa-external-link-alt"></i>
+                                        </a>
+                                    </p>
+                                </th:block>
+                            </th:block>
+                            <p th:if="${researcher.getCurrentOrganisationName().size() > 0}">
+                                <strong th:if="${researcher.getCurrentOrganisationName().size() > 0} and ${researcher.getCurrentOrganisationName().size()<2}">Current
+                                    Organisation</strong>
+                                <strong th:if="${researcher.getCurrentOrganisationName().size() > 1}">Current
+                                    Organisations</strong>
+                                <i class="fa fa-info-circle"
+                                   data-bs-toggle="popover" tabindex="0"
+                                   th:attr="data-bs-content=${tooltips.getTooltipForId('f_r_currentOrganisationName')}"
+                                   data-bs-placement="top" data-bs-trigger="hover focus" data-bs-html="true">
+                                </i>
+                                <br/>
+                                <span th:each="orgName, index : ${researcher.getCurrentOrganisationName()}">
+                                <span  class="tclabel" th:text="${index.current}"></span>
+                                <span th:if="!${index.last}">, </span>
+                                </span>
+                                </span>
+                            </p>
+                        </div>
+                    </div>
+                    <nav id="side-nav" class="navbar navbar-light bg-light flex-column align-items-stretch p-3">
+                        <nav class="nav nav-pills flex-column">
+                            <a class="nav-link" href="#research-topics">Research Topics</a>
+                            <nav class="nav nav-pills flex-column">
+                                <a class="nav-link ms-3 my-1" href="#top-5-topics"
+                                   th:if="${researcher.getSummary().getVocabs().size() > 0}">Top 5 Topics</a>
+                                <a class="nav-link ms-3 my-1" href="#anzsrc-for">ANZSRC FoR</a>
+                                <a class="nav-link ms-3 my-1" href="#anzsrc-seo">ANZSRC SEO</a>
+                                <a class="nav-link ms-3 my-1" href="#other-keywords">Other Keywords</a>
+                            </nav>
+                            <a class="nav-link" href="#related-links">Related Links</a>
+                            <nav class="nav nav-pills flex-column">
+                                <a class="nav-link ms-3 my-1" href="#publications"
+                                   th:text="'Publications ('+ ${researcher.getSummary().getPublicationCount()} +')'">
+                                </a>
+                                <a class="nav-link ms-3 my-1" href="#organisations">
+                    <span th:if="${researcher.getOrganisations()}"
+                          th:text="'Related Organisations ('+ ${researcher.getOrganisations().size()} +')'"></span>
+                                    <span th:if="!${researcher.getOrganisations()}"
+                                          th:text="'Related Organisations (0)'"></span>
+                                </a>
+                                <a class="nav-link ms-3 my-1" href="#funding">
+                    <span th:if="${researcher.getGrants()}"
+                          th:text="'Related Funded Activities ('+ ${researcher.getGrants().size()} +')'"></span>
+                                    <span th:if="!${researcher.getGrants()}"
+                                          th:text="'Related Funded Activities (0)'"></span>
+                                </a>
+                                <a class="nav-link ms-3 my-1" href="#patent">
+                    <span th:if="${researcher.getPatents()}"
+                          th:text="'Related Patents ('+ ${researcher.getPatents().size()} +')'"></span>
+                                    <span th:if="!${researcher.getPatents()}" th:text="'Related Patents (0)'"></span>
+                                </a>
+                            </nav>
+                        </nav>
+                    </nav>
+                    <p class="mt-3"><small><strong>Does something not look right?</strong> The information on this page
+                        has been harvested from data sources that may not be up to date. We continue to work with
+                        information providers to improve coverage and quality.</small></p>
+                </div>
+            </div>
+            <!--div class="col-12 col-md-8 col-lg-9" data-bs-spy="scroll" data-bs-offset="0" tabindex="0"-->
+            <div class="col-12 col-md-8 col-lg-9 position-relative">
+                <div class="view-panel mb-4"
+                     th:if="${researcher.getSummary().getSubjects()} and ${researcher.getSummary().getSubjects().size() > 0}">
+                    <h2 id="research-topics" class="view-panel-heading page-anchor">Research Topics</h2>
+                    <p class="fst-italic"><small>
+                        In Research Link Australia (RLA), "Research Topics" refer to
+                        <a href="https://www.abs.gov.au/statistics/classifications/australian-and-new-zealand-standard-research-classification-anzsrc/latest-release"
+                           target="_blank">
+                            ANZSRC </a> FOR and SEO codes. These topics are either sourced from
+                        ANZSRC FOR and SEO codes listed in researchers' related grants or generated by a large language
+                        model (LLM)
+                        based on their publications.</small></p>
+                    <div th:if="${researcher.getSummary().getVocabs().size() > 0}">
+                        <h4 id="top-5-topics" class="page-anchor" th:if="${researcher.getSummary().getVocabs().size() > 4}">
+                            Top 5 Research Topics</h4>
+                        <h4 id="top-5-topics" class="page-anchor"
+                            th:if="!${researcher.getSummary().getVocabs().size() > 4}">Top <span
+                                th:text="${researcher.getSummary().getVocabs().size()} +' Research Topics'"></span></h4>
+                        <div id="bar-chart-container"></div>
+                    </div>
+
+                    <h4 id="anzsrc-for" class="page-anchor">ANZSRC Field of Research (FoR)</h4>
+                    <p th:if="${researcher.summary.forSubjectCodes.size()==0}"
+                       th:text="'There are no FoR codes available for ' + ${researcher.getFullName()}"></p>
+                    <p>
+              <span th:each="subject, iterStat : ${researcher.getSummary().getVocabs()}">
+                  <span th:if="${subject.getType()=='FOR'}">
+                      <a th:title="${'Find more Researchers with ' + subject.label + ' subject'}"
+                         th:href="@{/search(target='researcher',fq=${'summary.forSubjects:' + subject.getLabel()})}">
+                          <span class="tclabel" th:text="${subject.getLabel()}"></span>
+                      </a>
+                      <!-- Check if it's the last item -->
+                      <span th:if="${!iterStat.last}"> | </span>
+                  </span>
+              </span>
+                    </p>
+                    <h4 id="anzsrc-seo" class="page-anchor">ANZSRC Socio-Economic Objective (SEO)</h4>
+                    <p th:if="${researcher.summary.seoSubjectCodes.size()==0}"
+                       th:text="'There are no SEO codes available for ' + ${researcher.getFullName()}"></p>
+                    <p>
+              <span th:each="subject, iterStat: ${researcher.getSummary().getVocabs()}">
+                  <span th:if="${subject.getType()=='SEO'}">
+                      <a th:title="${'Find more Researchers with ' + subject.label + ' subject'}"
+                         th:href="@{/search(target='researcher',fq=${'summary.seoSubjects:' + subject.getLabel()})}">
+                          <span class="tclabel"  th:text="${subject.getLabel()}"></span>
+                      </a>
+                      <!-- Check if it's the last item -->
+                      <span th:if="!${iterStat.last}"> | </span>
+                  </span>
+              </span>
+            </p>
+
+                    <p th:if="${researcher.getSummary().getSubjects().size() != 0}">
+                    <h4 id="other-keywords" class="page-anchor">Other Keywords</h4>
+                    <span th:each="subject, iterStat: ${researcher.getSummary().getSubjects()}">
+                                <a th:title="${'Find more Researchers with ' + subject + ' subject'}" th:href="@{/search(target='researcher',fq=${'summary.subjects:' + subject})}">
+                                    <span  class="tclabel" th:text="${subject}"></span>
+                                </a>
+                        <!-- Check if it's the last item -->
+                                <span th:if="!${iterStat.last}"> | </span>
+                        </span>
+                    </p>
+
+            <script th:inline="javascript">
+              var vocabData = [[${ researcher.getSummary().getVocabs() }]];
+            </script>
+          </div>
+            <div class="view-panel mb-4">
+                <h2 id="related-links" class="view-panel-heading page-anchor">Related Links</h2>
+                    <div id="publications" class="related-section">
+                        <div id="publication-header" class="related-section-header">
+                            <h4>Publications
+                                <i class="fa fa-info-circle"
+                                    data-bs-toggle="popover" tabindex="0" th:attr="data-bs-content=${tooltips.getTooltipForId('publications')}"
+                                    data-bs-placement="top" data-bs-trigger="hover focus" data-bs-html="true">
+                                </i>
+                            </h4>
+                        </div>
+                        <div th:if="${researcher.getSummary().getPublicationCount() < 1}">
+                            <p>No related publications have been discovered for <span
+                                th:text="${researcher.getFullName()}"></span>.</p>
+                        </div>
+                        <div id="publication-content"></div>
+                        <nav class="my-2 related-section-pagination" aria-label="navigation" id="publication-pagination"></nav>
+                    </div>
+
+                    <div id="organisations" class="related-section">
+                        <div id="related-organisation-header" class="related-section-header">
+                            <h4>Related Organisations</h4>
+                        </div>
+                        <div th:if="!${researcher.getOrganisations()} or ${researcher.getOrganisations().size() < 1}">
+                            <p>No related organisations have been discovered for <span
+                                    th:text="${researcher.getFullName()}"></span>.</p>
+                        </div>
+                        <div id="related-organisation-content"></div>
+                        <nav class="my-2 related-section-pagination" aria-label="navigation" id="related-organisation-pagination"></nav>
+                    </div>
+
+                    <div id="funding" class="related-section">
+                        <div id="grant-header" class="related-section-header">
+                            <h4>Related Funding Activities</h4>
+                        </div>
+                        <div th:if="!${researcher.getGrants()} or ${researcher.getGrants().size() < 1}">
+                            <p>No related grants have been discovered for <span
+                                    th:text="${researcher.getFullName()}"></span>.</p>
+                        </div>
+                        <div id="grant-content"></div>
+                        <nav class="my-2 related-section-pagination" aria-label="navigation" id="grant-pagination"></nav>
+                    </div>
+
+                    <div id="patents" class="related-section">
+                        <div id="patents-header" class="related-section-header">
+                            <h4>Related Patents</h4>
+                        </div>
+                        <div th:if="!${researcher.getPatents()} or ${researcher.getPatents().size() < 1}">
+                            <p>No related patents have been discovered for <span
+                                    th:text="${researcher.getFullName()}"></span>.</p>
+                        </div>
+
+                        <div th:if="${researcher.getPatents() != null and !researcher.getPatents().isEmpty()}">
+                            <div id="patent-content"></div>
+                            <nav class="my-2 related-section-pagination" aria-label="navigation" id="patent-pagination"></nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+</section>
+</body>
+
+</html>

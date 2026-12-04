@@ -1,0 +1,183 @@
+{
+  "content": [
+  {
+  "id": "002b2839-b50c-4093-88d0-c986dbcc1294",
+  "visible": true,
+  "title": "Study 01 - Dataset 01: Blood sample",
+  "identifiers": {"value":"10.4022/doidataset1"},
+  "description": "dataset 1 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+  "relatedStudy" : { "identifiers": [{"value":"ACTRN12622000685718p"}],"title":"HeSANDA Study 01"},
+   "requestID": "ce75ad21-a653-4427-b6c1-2722bd8f1279",
+   "publisher": "Australian National University"
+  },
+  {
+    "id": "002b2839-b50c-4093-88d0-c986dbcc1294",
+    "visible": true,
+    "title": "Study 02 - Dataset 02: Blood sample",
+    "identifiers": {"value":"10.4022/doidataset2"},
+    "description": "dataset 2  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut alLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip iquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+    "relatedStudy" : { "identifiers": [{"value":"ACTRN12622000685718p2"}],"title":"HeSANDA Study 02"},
+    "requestID": "ce75ad21-a653-4427-b6c1-2722bd8f1279",
+    "publisher": "University of New South Wales"
+  },
+  {
+    "id": "002b2839-b50c-4093-88d0-c986dbcc1294",
+    "visible": true,
+    "title": "Study 03 - Dataset 03: Blood sample",
+    "identifiers": {"value":"10.4022/doidataset3"},
+    "description": "dataset 3 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip quip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+    "relatedStudy" : { "identifiers": [{"value":"ACTRN12622000685718p3"}],"title":"HeSANDA Study 03"},
+    "requestID": "ce75ad21-a653-4427-b6c1-2722bd8f1279",
+    "publisher": "Canberra University"
+  },
+  {
+    "id": "002b2839-b50c-4093-88d0-c986dbcc1294",
+    "visible": true,
+    "title": "Study 04 - Dataset 04: Blood sample",
+    "identifiers": {"value":"10.4022/doidataset4"},
+    "description": "dataset 4 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+    "relatedStudy" : { "identifiers": [{"value":"ACTRN12622000685718p4"}],"title":"HeSANDA Study 04"},
+    "requestID": "ce75ad21-a653-4427-b6c1-2722bd8f1279",
+    "publisher": "Canberra Catholic University"
+  },
+  {
+    "id": "002b2839-b50c-4093-88d0-c986dbcc1294",
+    "visible": true,
+    "title": "Study 05 - Dataset 05: Blood sample",
+    "identifiers": {"value":"10.4022/doidataset5"},
+    "description": "dataset 5 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+    "relatedStudy" : { "identifiers": [{"value":"ACTRN12622000685718p5"}],"title":"HeSANDA Study 05"},
+    "requestID": "ce75ad21-a653-4427-b6c1-2722bd8f1279",
+    "publisher": "Some other University"
+  },
+  {
+    "id": "002b2839-b50c-4093-88d0-c986dbcc1294",
+    "visible": true,
+    "title": "Study 06 - Dataset 06: Blood sample",
+    "identifiers": {"value":"10.4022/doidataset6"},
+    "description": "dataset 6 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+    "relatedStudy" : { "identifiers": [{"value":"ACTRN12622000685718p6"}],"title":"HeSANDA Study 06"},
+    "requestID": "ce75ad21-a653-4427-b6c1-2722bd8f1279",
+    "publisher": "Some other University"
+  },
+  {
+    "id": "002b2839-b50c-4093-88d0-c986dbcc1294",
+    "visible": true,
+    "title": "Study 07 - Dataset 07: Blood sample",
+    "identifiers": {"value":"10.4022/doidataset7"},
+    "description": "dataset 7 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+    "relatedStudy" : { "identifiers": [{"value":"ACTRN12622000685718p7"}],"title":"HeSANDA Study 07"},
+    "requestID": "ce75ad21-a653-4427-b6c1-2722bd8f1279",
+    "publisher": "Some other University"
+  },
+  {
+    "id": "002b2839-b50c-4093-88d0-c986dbcc1294",
+    "visible": true,
+    "title": "Study 08 - Dataset 08: Blood sample",
+    "identifiers": {"value":"10.4022/doidataset8"},
+    "description": "dataset 8 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+    "relatedStudy" : { "identifiers": [{"value":"ACTRN12622000685718p8"}],"title":"HeSANDA Study 08"},
+    "requestID": "ce75ad21-a653-4427-b6c1-2722bd8f1279",
+    "publisher": "Some other University"
+  },
+  {
+    "id": "002b2839-b50c-4093-88d0-c986dbcc1294",
+    "visible": true,
+    "title": "Study 09 - Dataset 09: Blood sample",
+    "identifiers": {"value":"10.4022/doidataset9"},
+    "description": "dataset 9 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+    "relatedStudy" : { "identifiers": [{"value":"ACTRN12622000685718p9"}],"title":"HeSANDA Study 09"},
+    "requestID": "ce75ad21-a653-4427-b6c1-2722bd8f1279",
+    "publisher": "Some other University"
+  },
+  {
+    "id": "002b2839-b50c-4093-88d0-c986dbcc1294",
+    "visible": true,
+    "title": "Study 10 - Dataset 10: Blood sample",
+    "identifiers": {"value":"10.4022/doidataset10"},
+    "description": "dataset 10 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+    "relatedStudy" : { "identifiers": [{"value":"ACTRN12622000685718p10"}],"title":"HeSANDA Study 010"},
+    "requestID": "ce75ad21-a653-4427-b6c1-2722bd8f1279",
+    "publisher": "Some other University"
+  },
+  {
+    "id": "002b2839-b50c-4093-88d0-c986dbcc1294",
+    "visible": true,
+    "title": "Study 11 - Dataset 11: Blood sample",
+    "identifiers": {"value":"10.4022/doidataset11"},
+    "description": "dataset 11 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+    "relatedStudy" : { "identifiers": [{"value":"ACTRN12622000685718p11"}],"title":"HeSANDA Study 11"},
+    "requestID": "ce75ad21-a653-4427-b6c1-2722bd8f1279",
+    "publisher": "Some other University"
+  },
+  {
+    "id": "002b2839-b50c-4093-88d0-c986dbcc1294",
+    "visible": true,
+    "title": "Study 12 - Dataset 12: Blood sample",
+    "identifiers":
+      { "value":"10.4022/doidataset12",
+        "id": "cf30b43d-5fc1-4475-bca3-aa5d445a163a",
+        "status": "ACCESSIBLE",
+        "type": "doi",
+        "createdAt": "2019-06-30T15:42:46.000+00:00",
+        "updatedAt": "2019-06-30T15:42:46.000+00:00"
+      }
+    ,
+    "description": "dataset 12 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+    "relatedStudy" : { "identifiers": [{"value":"ACTRN12622000685718p12"}],"title":"HeSANDA Study 12"},
+    "requestID": "ce75ad21-a653-4427-b6c1-2722bd8f1279",
+    "publisher": "Some other University"
+  },
+  {
+    "id": "002b2839-b50c-4093-88d0-c986dbcc1294",
+    "visible": true,
+    "title": "Study 13 - Dataset 13: Blood sample",
+    "identifiers": {"value":"10.4022/doidataset13"},
+    "description": "dataset 13  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+    "relatedStudy" : { "identifiers": [{"value":"ACTRN12622000685718p13"}],"title":"HeSANDA Study 13"},
+    "requestID": "ce75ad21-a653-4427-b6c1-2722bd8f1279",
+    "publisher": "Some other University"
+  },
+  {
+    "id": "002b2839-b50c-4093-88d0-c986dbcc1294",
+    "visible": true,
+    "title": "Study 14 - Dataset 14: Blood sample",
+    "identifiers": {"value":"10.4022/doidataset14"},
+    "description": "dataset 14 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+    "relatedStudy" : { "identifiers": [{"value":"ACTRN12622000685718p14"}],"title":"HeSANDA Study14"},
+    "requestID": "ce75ad21-a653-4427-b6c1-2722bd8f1279",
+    "publisher": "Some other University"
+  },
+  {
+    "id": "002b2839-b50c-4093-88d0-c986dbcc1294",
+    "visible": true,
+    "title": "Study 15 - Dataset 15: Blood sample",
+    "identifiers": {"value":"10.4022/doidataset14"},
+    "description": "dataset 15 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+    "relatedStudy" : { "identifiers": [{"value":"ACTRN12622000685718p15"}],"title":"HeSANDA Study 15"},
+    "requestID": "ce75ad21-a653-4427-b6c1-2722bd8f1279",
+    "publisher": "Some other University"
+  }
+  ],
+  "pageable": {
+    "sort": {
+      "sorted": false,
+      "unsorted": true,
+      "empty": true
+    },
+    "pageNumber": 0,
+    "pageSize": 10,
+    "offset": 0,
+    "paged": true,
+    "unpaged": false
+  },
+  "last": false,
+  "totalElements": 3205,
+  "totalPages": 321,
+  "first": true,
+  "sort": {},
+  "numberOfElements": 10,
+  "size": 10,
+  "number": 0,
+  "empty": false
+}

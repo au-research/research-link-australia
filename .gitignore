@@ -1,0 +1,24 @@
+# Build output and dependencies
+/node_modules/
+node/
+/target/
+
+# Logs
+/logs/
+
+# Local configuration (copy from the *.sample / .example files; may contain secrets)
+.env
+/src/main/resources/application.properties
+/src/test/resources/application.properties
+/src/main/resources/log4j2.xml
+/application.properties
+
+# IDE / OS
+.idea
+.vscode
+*.iml
+.DS_Store
+
+# Local tooling
+.claude/
+CLAUDE.md

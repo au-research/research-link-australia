@@ -1,0 +1,282 @@
+<!DOCTYPE HTML>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout.html :: layout(~{::title}, ~{::section})}">
+<head>
+    <title th:text="${organisation.getName()} + ' | ARDC Research Link Australia'">ARDC Research Link Australia</title>
+</head>
+<body>
+<section class="section">
+    <div class="container">
+        <div class="row">
+            <div class="col-12" th:if="${organisation}">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a th:href="@{/}">Home</a></li>
+                        <li class="breadcrumb-item"><a
+                                th:href="@{/search?target=company&ts=true&fq=&filterType=all-fields}">Organisations</a>
+                        </li>
+                        </li>
+                        <li class="breadcrumb-item active tclabel" aria-current="page" th:text="${organisation.getName()}">
+                        </li>
+                    </ol>
+                </nav>
+                <h1 class="page-title tclabel" th:text="${organisation.getName()}"></h1>
+                <h4 class="text-uppercase text-muted"><i class="fas fa-users"></i> Organisation</h4>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="section">
+    <script th:inline="javascript">
+        const sections = {
+            researcher: {
+                data: [[${ organisation.getResearchers() }]],
+                term: "Researchers",
+                id: 'researchers',
+                contentId: 'researcher-content',
+                paginationId: 'researcher-pagination',
+                headerId: 'researcher-header',
+                cardRenderer: createResearcherCard,
+                searchableKeys: ["id", "fullName", "orcid"],
+                pageNumber: 0
+            },
+            grant: {
+                data: [[${ organisation.getGrants() }]],
+                term: "Funded Activites",
+                id: 'funding',
+                contentId: 'grant-content',
+                paginationId: 'grant-pagination',
+                headerId: 'grant-header',
+                cardRenderer: createFundingCard,
+                searchableKeys: ["id", "title", "funder"],
+                pageNumber: 0
+            },
+            otherOrganisation: {
+                data: [[${ organisation.getOrganisations() }]],
+                term: "Organisations",
+                id: 'organisations',
+                contentId: 'other-organisation-content',
+                paginationId: 'other-organisation-pagination',
+                headerId: 'other-organisation-header',
+                cardRenderer: createRelatedOrganisationCard,
+                searchableKeys: ["id", "name"],
+                pageNumber: 0
+            },
+            patent: {
+                data: [[${ organisation.getPatents() }]],
+                term: "Patents",
+                id: 'patents',
+                contentId: 'patent-content',
+                paginationId: 'patent-pagination',
+                headerId: 'patents-header',
+                cardRenderer: createPatentCard,
+                searchableKeys: ["id", ["inventionTitles", 0, "text"], "lensId"],
+                pageNumber: 0
+            }
+        };
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            initialisePageSections(sections);
+        });
+    </script>
+    <div class="container">
+        <div class="row">
+            <div class="col-12 col-md-4 col-lg-3">
+                <div class="side-panel sticky-md-top">
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <p th:if=${organisation.getUrl()}>
+                                <strong>Website</strong>
+                                <br/>
+                                <a th:href="${organisation.getUrl()}" target="_blank">
+                                    <span th:text="${organisation.getUrl()}"></span>
+                                    <i class="fa fa-external-link-alt"></i>
+                                </a>
+                            </p>
+                            <p>
+                                <strong>Grant Count</strong>
+                                <br/>
+                                <span th:text="${organisation.getSummary().getGrantCount()}"></span>
+                            </p>
+                            <p th:if="${organisation.getSummary().getHighestFunding()!= null && organisation.getSummary().getHighestFunding()!=0.0}">
+                                <strong>Highest Funding Involved</strong>
+                                <br/>
+                                <span th:text="'$'+${#numbers.formatDecimal(organisation.getSummary().getHighestFunding(),0, 'COMMA', 2, 'POINT')}"></span>
+                            </p>
+                        </div>
+                    </div>
+                    <nav id="side-nav" class="navbar navbar-light bg-light flex-column align-items-stretch p-3">
+                        <nav class="nav nav-pills flex-column">
+                            <a class="nav-link" href="#related-links">Related Links</a>
+                            <nav class="nav nav-pills flex-column">
+                                <a class="nav-link ms-3 my-1" href="#researchers">
+                                    <span th:if="${organisation.getResearchers()}"
+                                          th:text="'Researchers ('+ ${organisation.getResearchers().size()} +')'"></span>
+                                    <span th:if="!${organisation.getResearchers()}" th:text="'Researchers (0)'"></span>
+                                </a>
+                                <a class="nav-link ms-3 my-1" href="#funding">
+                                    <span th:if="${organisation.getGrants()}"
+                                          th:text="'Related Funded Activities  ('+ ${organisation.getGrants().size()} +')'"></span>
+                                    <span th:if="!${organisation.getGrants()}"
+                                          th:text="'Related Funded Activities  (0)'"></span>
+                                </a>
+                                <a class="nav-link ms-3 my-1" href="#organisations">
+                                    <span th:if="${organisation.getSummary().getOrganisationCount()}"
+                                          th:text="'Related Organisations  ('+ ${organisation.getSummary().getOrganisationCount()} +')'"></span>
+                                    <span th:if="!${organisation.getSummary().getOrganisationCount()}"
+                                          th:text="'Related Organisations  (0)'"></span>
+                                </a>
+                                <a class="nav-link ms-3 my-1" href="#instruments"
+                                   th:if="${organisation.getInstruments()}">
+                                    <span th:text="'Related Instruments  ('+ ${organisation.getInstruments().size()} +')'"></span>
+                                </a>
+                                <!--<a class="nav-link ms-3 my-1" href="#patents" th:if="${organisation.getPatents()}">
+                                    <span th:text="'Related Patents  ('+ ${organisation.getSummary().getPatentCount()} +')'"></span>
+                                </a>-->
+                                <a class="nav-link ms-3 my-1" href="#patents">
+                                    <span th:text="'Related Patents ('+ (${organisation.getSummary() != null && organisation.getSummary().getPatentCount() != null ? organisation.getSummary().getPatentCount() : 0}) + ')'"></span>
+                                </a>
+                            </nav>
+                        </nav>
+                    </nav>
+
+                    <p class="mt-3"><small><strong>Does something not look right?</strong> The information on this page
+                        has been harvested from data sources that may not be up to date. We continue to work with
+                        information providers to improve coverage and quality.</small></p>
+                </div>
+            </div>
+            <!--div class="col-12 col-md-8 col-lg-9 position-relative" data-bs-spy="scroll" data-bs-offset="0" tabindex="0"-->
+            <div class="col-12 col-md-8 col-lg-9 position-relative">
+                <!-- div class="view-panel mb-4">
+                    <h3>Research Topics</h3>
+
+                    <p><strong>ANZSRC Field of Research (FoR) </strong></p>
+                    <p>
+                        <span th:each="subject, iterStat : ${organisation.getSummary().getVocabs()}">
+                            <span  th:if="${subject.getType()=='FOR'}">
+                                <a th:title="${'Find more Organisations with ' + subject.label + ' subject'}" th:href="@{/search(target='company',fq=${'summary.forSubjectCodes:' + subject.notation})}">
+                                    <span th:text="${subject.getLabel()}"></span>
+                                </a>
+
+                                <span th:if="${!iterStat.last}"> | </span>
+                            </span>
+                        </span>
+                    </p>
+
+                    <p><strong>ANZSRC Socio-Economic Objective (SEO) </strong></p>
+                    <p>
+                        <span th:each="subject, iterStat: ${organisation.getSummary().getVocabs()}">
+                            <span  th:if="${subject.getType()=='SEO'}">
+                                <a th:title="${'Find more Organisations with ' + subject.label + ' subject'}" th:href="@{/search(target='company',fq=${'summary.seoSubjectCodes:' + subject.notation})}">
+                                    <span th:text="${subject.getLabel()}"></span>
+                                </a>
+
+                                <span th:if="!${iterStat.last}"> | </span>
+                            </span>
+
+                        </span>
+                    </p>
+                </div-->
+
+
+                <div class="view-panel mb-4">
+                    <h2 id="related-links" class="view-panel-heading page-anchor">Related Links</h2>
+                    <div id="researchers" class="related-section">
+                        <div id="researcher-header" class="related-section-header">
+                            <h4>Related Researchers</h4>
+                        </div>
+                        <div th:if="!${organisation.getResearchers()} or ${organisation.getResearchers().size() < 1}">
+                            <p>No related researchers have been discovered for organisation <span
+                                    th:text="${organisation.getName()}"></span>.</p>
+                        </div>
+                        <div id="researcher-content"></div>
+                        <nav class="my-2 related-section-pagination" aria-label="navigation" id="researcher-pagination"></nav>
+                    </div>
+                    <div id="funding" class="related-section">
+                        <div id="grant-header" class="related-section-header">
+                            <h4>Related Fundings Activities</h4>
+                        </div>
+                        <div th:if="!${organisation.getGrants()} or ${organisation.getGrants().size() < 1}">
+                            <p>No related funded activity has been discovered for organisation <span
+                                    th:text="${organisation.getName()}"></span>.</p>
+                        </div>
+                        <div id="grant-content"></div>
+                        <nav class="my-2 related-section-pagination" aria-label="navigation" id="grant-pagination"></nav>
+                    </div>
+                    <div id="organisations" class="related-section">
+                        <div id="other-organisation-header" class="related-section-header">
+                            <h4>Related Organisations</h4>
+                        </div>
+                        <div th:if="${organisation.getSummary().getOrganisationCount() < 1}">
+                            <p>No organisations have been discovered.</p>
+                        </div>
+                        <div id="other-organisation-content"></div>
+                        <nav class="my-2 related-section-pagination" aria-label="navigation" id="other-organisation-pagination"></nav>
+                    </div>
+                    <div id="instruments" th:if="${organisation.getInstruments()}">
+                        <h4>Related Instruments</h4>
+                        <div th:if="${organisation.getInstruments() == null} or !${organisation.getInstruments()}">
+                            <p>No instruments have been discovered.</p>
+                        </div>
+                        <div class="card bg-light mb-2" th:each="instrument : ${organisation.getInstruments()}">
+                            <div class="card-body">
+                                <div class="card-labels">
+                                    <span></span>
+                                    <span class="badge-label">Instrument</span>
+                                </div>
+                                <div th:if="${instrument.getNames() != null and !instrument.getNames().isEmpty()}">
+                                    <h3 class="card-title" th:each="title : ${instrument.getNames()}">
+                                        <span th:text="${#strings.capitalizeWords(title)}"></span>
+                                    </h3>
+                                </div>
+
+                                <div th:if="${instrument.getUrls() != null and !instrument.getUrls().isEmpty()}">
+                                    <p></p>
+                                    <strong>URLs: </strong>
+                                    <div th:each="url : ${instrument.getUrls()}">
+                                        <a th:href="${url}" target="_blank">
+                                            <span th:text="${url}"></span>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div th:if="${instrument.getStartDate() != null}"><p></p><strong>Start Date: </strong>
+                                    <span th:text="${instrument.getStartDate()}"></span>
+                                </div>
+                                <div th:if="${instrument.getEndDate() != null}"><p></p><strong>End Date: </strong>
+                                    <span th:text="${instrument.getEndDate()}"></span>
+                                </div>
+                                <div th:if="${instrument.getDescriptions() != null}"><p></p>
+                                    <strong>Description: </strong>
+                                    <div th:each="description : ${instrument.getDescriptions()}">
+                                        <span th:utext="${description}"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="patents" class="related-section">
+                        <div id="patents-header" class="related-section-header">
+                            <h4>Related Patents</h4>
+                        </div>
+
+                        <!-- Show message if no patents -->
+                        <div th:if="${organisation.getPatents() == null or organisation.getPatents().isEmpty()}">
+                            <p>No related patents has been discovered for organisation <span
+                                    th:text="${organisation.getName()}"></span>.</p>
+                        </div>
+
+                        <!-- Show the patents if available -->
+                        <div th:if="${organisation.getPatents() != null and !organisation.getPatents().isEmpty()}">
+                            <div id="patent-content"></div>
+                            <nav class="my-2 related-section-pagination" aria-label="navigation" id="patent-pagination"></nav>
+                        </div> <!-- end if patents not empty -->
+                    </div> <!-- end nav-patents -->
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE HTML>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout.html :: layout(~{::title}, ~{::section})}">
+<head>
+    <title>Error | Research Link Australia</title>
+</head>
+<body>
+    <section class="section">
+        <div class="container pb-5">
+            <div class="flex justify-center">
+                <h1 class="text-5xl text-center my-4">We're sorry!</h1>
+                <p class="mb-2">The page or record you are looking for cannot be found or displayed.&nbsp;
+                    <strong th:if="${exception} and ${exception.getMessage()}" th:text="${'Caused by: ' + exception.getMessage()}"></strong>
+                </p>
+                <p class="mb-2">You may wish to return to the home page or contact services@ardc.edu.au for further support.</p>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

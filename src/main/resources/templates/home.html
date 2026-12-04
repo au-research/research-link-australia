@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout.html :: layout(~{::title}, ~{::section})}">
+<head>
+    <meta charset="UTF-8">
+    <title>Home | Research Link Australia</title>
+    <style>
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-with-icon input {
+            padding-right:30px; /* Adjust the padding to make room for the icon */
+        }
+
+        .input-with-icon .icon {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            right: 50px; /* Adjust the position of the icon */
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <section class="banner banner-with-search bg-dark bg-image" th:style="'background-image: url(' + @{/images/banner_default.jpg} + ');'">
+        <div class="container">
+            <div class="row">
+                <div class="d-none d-sm-block col-12 col-md-6">
+                    <div class="banner-content-box">
+                        <h1 class="banner-title">
+                            Research Link Australia
+                            <span style="font-size: 0.4em; vertical-align: middle; margin-left: 0.3em;" class="badge bg-blue text-white">BETA</span>
+                        </h1>
+
+                        <p class="h4 banner-subtitle">Discover and share information about research collaboration and research capabilities to enhance connections between academic research, industry applications, and funding initiatives.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <div class="banner-search-box">
+                        <h2 class="text-center">What would you like to discover?</h2>
+                        <form role="search" method="get" th:action="@{/search}">
+                            <input type="hidden" class="hidden" id="target" value="researcher" name="target">
+                            <input id="advance-search" type="hidden" value="" name="aq" />
+                            <ul id="banner-search-nav" class="nav mt-4 mb-3 justify-content-center">
+                                <li class="nav-item search-type" th:each="tf: ${targetFilters}" th:attr="data-value=${tf.fieldValue},data-title=${tf.title}">
+                                    <a th:class="nav-link" th:classappend="${tf.fieldValue=='researcher' ? 'active' : ''}" href="#" th:attr="data-value=${tf.fieldValue},data-title=${tf.title}">
+                                        <span th:text="${tf.title}"></span>
+                                    </a>
+                                </li>
+                            </ul>
+                            <div class="input-group">
+
+                                <input id="search" type="text" value="" name="q" class="form-control form-control-lg border-0" placeholder="Search by researcher's name or research expertise" />
+                                <button id="submitBtn" class="btn btn-purple btn-lg rounded-0 border-left-0" type="submit" value="Search">
+                                    <i class="fa fa-search"></i> <span class="d-none d-md-inline">Search</span>
+                                </button>
+                            </div>
+                            <div class="mt-4 d-flex justify-content-between">
+                                <p class="mb-0">Need help searching? View our <a th:href="@{/searchGuide}">Search Guide.</a></p>
+                                <p class="mb-0"><a href="#" id="advancedSearchButton">Advanced Search</a></p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="section py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-sm-4">
+                    <div class="card bg-white h-100">
+                        <a class="card-link-full" href="search?target=researcher&filterType=all-fields&q=">
+                            <div class="card-icon">
+                                <img class="img-fluid" th:src="@{/images/icon-researchers.svg}" />
+                            </div>
+                            <div class="card-inner">
+                                <h4>Find Researchers</h4>
+                                <p>Search for researchers and discover experts in a specific research area.</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                    <div class="col-12 col-sm-4">
+                        <div class="card bg-white h-100">
+                            <a class="card-link-full" href="search?target=funding&ts=true&fq=&filterType=all-fields&q=&rpn=0&fpn=0&cpn=0">
+                                <div class="card-icon">
+                                    <img class="img-fluid" th:src="@{/images/icon-funding.svg}" />
+                                </div>
+                                <div class="card-inner">
+                                    <h4>Find Funded Activities</h4>
+                                    <p>Search for grants, funded projects and funding initiatives.</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                <div class="col-12 col-sm-4">
+                    <div class="card bg-white h-100">
+                        <a class="card-link-full" href="search?target=company&ts=true&fq=&filterType=all-fields&q=&rpn=0&fpn=0&cpn=0">
+                            <div class="card-icon">
+                                <img class="img-fluid" th:src="@{/images/icon-organisations.svg}" />
+                            </div>
+                            <div class="card-inner">
+                                <h4>Find Organisations</h4>
+                                <p>Search for organisations and connect with research communities.</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="section bg-light py-5">
+        <div th:if="${dashboards != null && dashboards.size() > 0}" class="container">
+            <div class="row">
+                <div class="col-12 col-sm-6 d-flex align-items-center">
+                    <div>
+                        <h2 class="text-uppercase">Interactive Dashboards</h2>
+                        <p>Interactive Dashboards present and visualise data in an engaging and intuitive manner,
+                            allowing for the analysis and understanding of the dynamics of research-industry collaborations.
+                            These dashboards enable the identification of trends and patterns in the data,
+                            facilitating informed decision-making and strategic planning.
+                        </p>
+                        <a th:href="@{/dashboardList/published}" class="btn btn-link">Explore dashboards</a>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6">
+                    <img class="img-fluid" th:src="@{/images/dashboard.svg}" />
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal for advanced search -->
+        <div class="modal fade" id="advancedSearchModal" tabindex="-1" role="dialog" aria-labelledby="advancedSearchModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="advancedSearchModalLabel">Advanced Search</h5>
+                        <button type="button" class="btn-close close-search-modal" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body" id="advancedSearchBody">
+                        <input type="hidden" id="researcherAdvancedSearch" th:value="${advancedSearchResearcher}"/>
+                        <input type="hidden" id="grantAdvancedSearch" th:value="${advancedSearchGrant}"/>
+                        <input type="hidden" id="organisationAdvancedSearch" th:value="${advancedSearchOrganisation}"/>
+                        <div id="search-advanced-selector_researcher">
+                            <p>Advanced search on the <strong>Researcher</strong> index.</p>
+                            <div name="search-type-advance" th:each="search: ${advancedSearchResearcher}" class="search-type mb-2" th:attr="data-value=${search.fieldValue},data-title=${search.title}">
+                               <label th:text="${search.title}" class="form-label"></label>
+                                <div class="input-group input-with-icon">
+                                <input type="text" th:name="${search.fieldValue}" class="form-control" th:attr="data-value=${search.fieldValue},data-title=${search.title}">
+                                    <button class="btn rounded-0 bg-white border-top border-bottom" style="border-right: 1px solid #d8d8d8;border-left: 0px" type="button">
+                                        <i th:id="${'r_s_'+search.fieldValue}" class="fa fa-info-circle icon"
+                                           data-bs-toggle="popover"  tabindex="0" th:attr="data-bs-content=${tooltips.getTooltipForId('r_s_'+search.fieldValue)}"
+                                           data-bs-placement="top" data-bs-trigger="hover focus" data-bs-html="true"> </i>
+                                    </button>
+                                    </div>
+
+                            </div>
+                        </div>
+
+                        <div id="search-advanced-selector_funding" class="d-none">
+                            <p>Advanced search on the <strong>Funded Activity</strong> index.</p>
+                            <div name="search-type-advance" th:each="search: ${advancedSearchGrant}" class="search-type mb-2" th:attr="data-value=${search.fieldValue},data-title=${search.title}">
+                                <label th:text="${search.title}" class="form-label"></label>
+
+                                <th:block th:if="${search.fieldValue} == 'research-topic'">
+                                    <div class="input-group input-with-icon">
+                                    <input type="text" th:name="${search.fieldValue}" class="form-control" th:attr="data-value=${search.fieldValue},data-title=${search.title}">
+                                    <button class="btn rounded-0 bg-white border-top border-bottom" style="border-right: 1px solid #d8d8d8;border-left: 0px" type="button">
+                                        <i th:id="${'f_s_'+search.fieldValue}" class="fa fa-info-circle icon"
+                                           data-bs-toggle="popover" tabindex="0" th:attr="data-bs-content=${tooltips.getTooltipForId('f_s_'+search.fieldValue)}"
+                                           data-bs-placement="top" data-bs-trigger="hover focus" data-bs-html="true"> </i>
+                                    </button>
+                                    </div>
+                                </th:block>
+
+                                <th:block th:if="${search.fieldValue} == 'status'">
+                                    <div class="dropdown1" style="display: flex; align-items: center; position: relative;" >
+                                        <select class="form-control" style="flex-grow: 1;padding-right: 25px;" th:name="${search.fieldValue}">
+                                            <option value="Active">Active</option>
+                                            <option value="Closed">Closed</option>
+                                            <option value="Declined">Declined</option>
+                                        </select>
+                                        <span class="fa fa-angle-down" style="position: absolute;right: 10px;pointer-events: none;"></span>
+                                    </div>
+                                </th:block>
+                                <th:block th:if="${search.fieldValue} == 'funder'">
+                                    <input type="text" th:name="${search.fieldValue}" class="form-control">
+
+                                </th:block>
+                            </div>
+                        </div>
+
+                        <div id="search-advanced-selector_company" class="d-none">
+                            <p>Advanced search on the <strong>Organisation</strong> index.</p>
+                            <div name="search-type-advance" th:each="search: ${advancedSearchOrganisation}" class="search-type mb-2" th:attr="data-value=${search.fieldValue},data-title=${search.title}">
+                                <label th:text="${search.title}" class="form-label"></label>
+                                <th:block th:unless="${search.fieldValue == 'stateCodes' || search.fieldValue == 'abrTypeRaw'}">
+                                    <div class="input-group input-with-icon">
+                                    <input type="text" th:name="${search.fieldValue}" class="form-control" th:attr="data-value=${search.fieldValue},data-title=${search.title}">
+                                    <button class="btn rounded-0 bg-white border-top border-bottom" style="border-right: 1px solid #d8d8d8;border-left: 0px" type="button">
+                                        <i th:id="${'c_s_'+search.fieldValue}" class="fa fa-info-circle icon"
+                                           data-bs-toggle="popover" tabindex="0" th:attr="data-bs-content=${tooltips.getTooltipForId('c_s_'+search.fieldValue)}"
+                                           data-bs-placement="top" data-bs-trigger="hover focus" data-bs-html="true"> </i>
+                                    </button>
+                                    </div>
+                                </th:block>
+                                <th:block th:if="${search.fieldValue} == 'stateCodes'">
+                                    <div class="dropdown1" style="display: flex; align-items: center; position: relative;" >
+                                        <select class="form-control" style="flex-grow: 1;padding-right: 25px;" th:name="${search.fieldValue}">
+                                            <option value="ACT">ACT</option>
+                                            <option value="NSW">NSW</option>
+                                            <option value="VIC">VIC</option>
+                                            <option value="QLD">QLD</option>
+                                            <option value="WA">WA</option>
+                                            <option value="SA">SA</option>
+                                            <option value="NT">NT</option>
+                                            <option value="TAS">TAS</option>
+                                        </select>
+                                        <span class="fa fa-angle-down" style="position: absolute;right: 10px;pointer-events: none;"></span>
+                                    </div>
+                                </th:block>
+                                <th:block th:if="${search.fieldValue == 'abrTypeRaw'}">
+                                    <div class="dropdown1" style="display: flex; align-items: center; position: relative;" >
+                                        <select class="form-control" style="flex-grow: 1;padding-right: 25px;" th:name="${search.fieldValue}">
+                                            <option value="Other Organisations">Other Organisations</option>
+                                            <option value="Australian Private Company">Australian Private Company</option>
+                                            <option value="Australian Public Company">Australian Public Company</option>
+                                            <option value="Other Incorporated Entity">Other Incorporated Entity</option>
+                                            <option value="State Government Entity">State Government Entity</option>
+                                            <option value="Other Unincorporated Entity">Other Unincorporated Entity</option>
+                                            <option value="Local Government Entity">Local Government Entity</option>
+                                            <option value="Commonwealth Government Entity">Commonwealth Government Entity</option>
+                                            <option value="State Government Statutory Authority">State Government Statutory Authority</option>
+                                            <option value="Other Partnership">Other Partnership</option>
+                                            <option value="State Government Other Incorporated Entity">State Government Other Incorporated Entity</option>
+                                            <option value="Co-operative">Co-operative</option>
+                                            <option value="Commonwealth Government Statutory Authority">Commonwealth Government Statutory Authority</option>
+                                            <option value="Territory Government Entity">Territory Government Entity</option>
+                                            <option value="Other Trust">Other Trust</option>
+                                            <option value="Commonwealth Government Other Unincorporated Entity">Commonwealth Government Other Unincorporated Entity</option>
+                                            <option value="Family Partnership">Family Partnership</option>
+                                            <option value="State Government Public Company">State Government Public Company</option>
+                                            <option value="Commonwealth Government Partnership">Commonwealth Government Partnership</option>
+                                            <option value="Local Government Statutory Authority">Local Government Statutory Authority</option>
+                                            <option value="Public Trading Trust">Public Trading Trust</option>
+                                            <option value="State Government Other Unincorporated Entity">State Government Other Unincorporated Entity</option>
+                                            <option value="State Government Private Company">State Government Private Company</option>
+                                            <option value="Territory Government Other Incorporated Entity">Territory Government Other Incorporated Entity</option>
+                                        </select>
+                                        <span class="fa fa-angle-down" style="position: absolute;right: 10px;pointer-events: none;"></span>
+                                    </div>
+                                </th:block>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary close-search-modal" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-info" id="searchButton"><i class="fa fa-search"></i> Search</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="section py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-sm-6 d-flex align-items-center">
+                    <div>
+                        <div class="row mb-4 mb-sm-0">
+                            <div class="col-12 col-sm-6 rla-stat">
+                                <p class="display-6">805,500+</p>
+                                <h5 class="text-uppercase">Researchers<br /><small>(ORCID)</small></h5>
+                            </div>
+                            <div class="col-12 col-lg-6 rla-stat">
+                                <p class="display-6">1,800,000+</p>
+                                <h5 class="text-uppercase">Linked Publications<br /><small>(Crossref, PubMed, ORCID)</small></h5>
+                            </div>
+                            <div class="col-12 col-lg-6 rla-stat">
+                                <p class="display-6">88,000+</p>
+                                <h5 class="text-uppercase">Funded Activities<br /><small>(ARC, NHMRC, ORCID)</small></h5>
+                            </div>
+                            <div class="col-6 col-lg-6 rla-stat">
+                                <p class="display-6">310,000+</p>
+                                <h5 class="text-uppercase">Organisations<br /><small>(Crossref, RoR, ABR)</small></h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 d-flex align-items-center">
+                    <div>
+                        <h3>What is Research Link Australia and who is it for?</h3>
+                        <p>Research Link Australia (RLA) helps researchers and publicly funded research organisations to find industry partners for translating their research discovery into the development of real world products, or vice versa, to help industry to find research collaborators to enhance their R&amp;D capabilities.</p>
+                        <h5>Where is the data from?</h5>
+                        <p>The information presented in this platform is gathered from a variety of open sources and may not have comprehensive coverage.
+                            Major data sources are listed on the left. We are continually working with information providers to improve coverage and quality.</p>
+                        <a th:href="@{/about}" class="btn btn-primary">About RLA</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

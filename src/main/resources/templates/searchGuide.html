@@ -1,0 +1,267 @@
+<!DOCTYPE HTML>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout.html :: layout(~{::title}, ~{::section})}"
+      xmlns="http://www.w3.org/1999/html">
+
+<head>
+    <title>Search guide | ARDC Research Link Australia</title>
+</head>
+
+<body>
+<section class="section">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a th:href="@{/}">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page" th:text="'Search Guide'"></li>
+                    </ol>
+                </nav>
+                <h1 class="page-title text-capitalize">Search in RLA</h1>
+            </div>
+        </div>
+    </div>
+</section>
+<section>
+    <div class="container">
+        <div class="row">
+            <div class="col-12 col-md-4 col-lg-3">
+                <div class="side-panel sticky-md-top">
+                    <!--div class="card mb-3">
+                        <div class="card-body">
+                            <p>
+                                <strong>ORCID Profile</strong>
+                                <br />
+                                <img th:src="@{/images/orcid_icon.png}" alt="Orcid icon.">&nbsp;
+                                <a th:href="${'https://orcid.org/'+researcher.getOrcid()}" target="_blank">
+                                    <span th:text="${researcher.getOrcid()}"></span>
+                                    <i class="fa fa-external-link-alt"></i></a>
+                            </p>
+                            <p>
+                                <strong th:if="${researcher.getCurrentOrganisationName().size() > 0} and ${researcher.getCurrentOrganisationName().size()<2}">Current Organisation</strong>
+                                <strong th:if="${researcher.getCurrentOrganisationName().size() > 1}">Current Organisations</strong>
+                                <i class="fa fa-info-circle"
+                                   data-bs-toggle="popover" tabindex="0" th:attr="data-bs-content=${tooltips.getTooltipForId('f_r_currentOrganisationName')}"
+                                   data-bs-placement="top" data-bs-trigger="hover focus" data-bs-html="true">
+                                </i>
+                                <br />
+                                <span th:each="orgName, index : ${researcher.getCurrentOrganisationName()}">
+                    <span th:text="${index.current}"></span>
+                    <span th:if="!${index.last}">, </span>
+                    </span>
+                                </span>
+                            </p>
+                        </div>
+                    </div-->
+                    <nav id="side-nav" class="navbar navbar-light bg-light flex-column align-items-stretch p-3">
+                        <nav class="nav nav-pills flex-column">
+                            <a class="nav-link" href="#how-searchworks">How search works</a>
+                            <a class="nav-link" href="#start-basic-search">Start a basic keyword search</a>
+                                <nav class="nav nav-pills flex-column">
+                                    <a class="nav-link ms-3 my-1" href="#select-record-type">Select a record type</a>
+                                </nav>
+                            <a class="nav-link" href="#use-query-operators">Use query operators</a>
+                            <a class="nav-link" href="#refine-results">Refine your search results</a>
+                            <nav class="nav nav-pills flex-column">
+                                <a class="nav-link ms-3 my-1" href="#advanced-search">Advanced search</a>
+                                <a class="nav-link ms-3 my-1" href="#faceted-search">Faceted search</a>
+                                <a class="nav-link ms-3 my-1" href="#select-remove-filters">Select and remove filter(s)</a>
+                            </nav>
+                        </nav>
+                    </nav>
+                </div>
+            </div>
+            <div class="col-12 col-md-8 col-lg-9"  tabindex="0">
+                <div class="view-panel mb-4">
+                    <h2 id="how-searchworks" class="view-panel-heading page-anchor">How search works</h2>
+                    <p>Research Link Australia (RLA) uses <a href="https://www.elastic.co/" target="_blank">Elasticsearch</a> to facilitate searches. Each search query,
+                        comprising one or more criteria, is processed and analysed against the indexed records. Records
+                        that match the search query are returned in the search results of the response. </p>
+
+                   <p>To enhance search performance, RLA's search algorithms target specific fields based on the type of record you're searching for. RLA accommodates three main types of records:
+                        <ul class="list-bullet">
+                            <li>Researcher</li>
+
+                            <li>Organisation</li>
+
+                            <li>Funded activities</li>
+                        </ul>
+                   </p>
+
+                    <p>For Researchers, search queries target the following fields:
+                    <ul class="list-bullet">
+                        <li>Researcher names, including first name, last name, and full name.</li>
+
+                        <li>ORCID identifiers.
+
+                        <li><a href="https://www.arc.gov.au/manage-your-grant/classification-codes-rfcd-seo-and-anzsic-codes"
+                               target="_blank">Field of Research (FoR)</a> codes associated with the researcher's profile, e.g. Earth science.</li>
+
+                        <li>Additionally, if available, searches extend to the titles and abstracts of the researcher's publications.</li>
+                    </ul>
+                    </p>
+
+                   <p>For Organisations, search queries focus on:
+                        <ul class="list-bullet">
+                            <li>Organisation names.</li>
+
+                            <li>Organisation identifiers, including fundref, ABN, and ROR identifiers.</li>
+
+                            <li>Field of Research (FoR) codes linked to the organisation.</li>
+                        </ul>
+                    </p>
+
+                    <p>For Funded Activities, searches based on:
+                        <ul class="list-bullet">
+                            <li>Titles and summaries of funded activities.</li>
+
+                            <li>Funding providers.</li>
+
+                            <li>Field of Research (FoR) codes included in each funded activity’s profile.</li>
+                        </ul>
+                    </p>
+                    <p><strong>
+                        While the sequence of search results does not indicate the ranking of any particular record type
+                        in RLA, we boost Australian results to help users discover Australian research outcomes and activities,
+                        build linkages between Australian business and academia.</strong>
+                    </p>
+<p>&nbsp;</p>
+                    <h2 id="start-basic-search" class="view-panel-heading page-anchor">Start a basic keyword search</h2>
+                    <p> To initiate a search, simply enter your search terms into the search bar and click the 'Search' button. This
+                      will execute the search and take you to a page with the corresponding search results distributed in different
+                      tabs, where you can further refine your search.
+                    </p>
+                    <p>
+                        <img class="img-fluid" th:src="@{/images/search_bar.png}" />
+
+                    </p>
+                    <p>Fig 1.1 Search bar in RLA</p>
+                    <p>&nbsp;</p>
+                    <h3 id="select-record-type" class="view-panel-heading page-anchor">Select a record type</h3>
+                    <p>
+                        The search result page defaults to displaying records under the 'Researcher' tab.
+                        You can use the tab menu located on top of the Search Bar to modify this setting.
+                        his menu lists three available record types as options.
+                        electing any of these options before searching will ensure that the search result page presents the corresponding tab.
+                    </p>
+                    <p>
+                        Alternatively, you can directly browse any preferred type of records by clicking the cards provided below (see Fig 1.2).
+                    </p>
+                    <p>
+                        <img class="img-fluid" th:src="@{/images/select_type.png}" />
+
+                    </p>
+                    <p>Fig 1.2</p>
+                    <p>&nbsp;</p>
+                    <h2 id="use-query-operators">Use query operators</h2>
+                        <p>
+                            When conducting a search using the search bar, you can add boolean operators to construct more
+                            complicated queries and refine your search.
+                        </p>
+                    <ul class="list-bullet">
+                        <li> To search for an exact term or phrase, enclose it in double quotes. For example, searching for <code>"earth science"</code>
+                            will only return results containing that exact phrase. </li>
+
+                        <li>You can use <code>‘+'</code> to narrow down your results by combining multiple search criteria.
+                            For instance, searching for <code>'earth +science'</code> will return results containing both
+                            <code>‘earth’</code> and <code>‘science’</code>. While using <code>‘|'</code> will broaden the search results:
+                            searching for <code>'earth |science'</code> will return results containing either <code>‘earth’</code> or <code>'science'</code>.</li>
+
+                        <li>Additionally, you can use <code>'-'</code> to exclude specific terms. For example, searching
+                            for <code>'earth -science'</code> will return results containing <code>'earth'</code> but without the term <code>'science'</code>.</li>
+                    </ul>
+
+                    <p> Wildcards can help when you’re unsure of spelling or want to include variations of a word.</p>
+                    <ul class="list-bullet">
+                    <li>Use * to represent zero or more characters.</br>
+                    For example, searching for <code>geo*</code> will match <em>geology</em>, <em>geoscience</em>, and <em>geospatial</em>.
+                    </li>
+                        <li>
+                    Use ? to represent a single character.</br>
+                            For example, searching for <code>wom?n</code> will match both <em>woman</em> and women.
+                        </li>
+                    </ul>
+
+                    <div class="alert-info">
+                        Note that search in RLA will scan multiple fields while searching. While some fields may not be
+                        visible on the record’s preview card, they are still being used to find more comprehensive results.
+                        For instance, while searching for “earth science“, you may find some researchers whose profiles do
+                        not explicitly mention this information, but this phrase is included in one of the researcher’s
+                        publications.
+                    </div>
+                    <p>&nbsp;</p>
+                    <h2 id="refine-results">Refine your search results</h2>
+                    <p>&nbsp;</p>
+                    <h3 id="advanced-search">Advanced search</h3>
+                    <p>If you want to search against specific fields, the advanced search popout is a useful tool for
+                        you to conduct more precise searches. You can click the “Advanced Search“ link under the search
+                        bar to retrieve this popout. The available fields are customised based on the record type
+                        you’ve selected from the dropdown menu.
+                    </p>
+
+                    <p>For researchers, you can search against the following fields:
+                    <ul class="list-bullet">
+                        <li>Research Topic</li>
+
+                        <li>First Name</li>
+
+                        <li>Last Name</li>
+
+                        <li>Publication Title</li>
+                    </ul>
+                    </p>
+
+                    <p>For funded activities, you can refine searches using the following fields:
+                        <ul class="list-bullet">
+                            <li>Research Topic</li>
+
+                            <li>Funding Status</li>
+                        </ul>
+
+                    </p>For organisations, you can conduct searches based on the following fields:
+                        <ul class="list-bullet">
+                        <li>Research Topic</li>
+                            <li>Location</li>
+                            <li>Organisation Type</li>
+                        </ul>
+                    </p>
+                    <p>&nbsp;</p>
+                    <h3 id="faceted-search">Faceted search</h3>
+                    <p>You can further refine and narrow down your search results using the filters displayed on the
+                        left-hand side of the search result page. The faceted search feature in RLA provides a dynamic
+                        list of available parameters that will be updated in real-time based on your every selection.</p>
+                    <p>Within each filter panel, the available filter options are displayed together with the number of
+                        records matching each criterion. These options are ordered based on the number of matches,
+                        from the highest to the lowest. </p>
+                    <p>Initially, only the top 30 available entries will be displayed.
+                        However, other entries will be shown based on your selections, allowing for finer granularity in
+                        refining your search. </p>
+                    <p>Any selected filter applies to all three record types.  For instance, if you select "Earth Science"
+                        as one of the Field of Research (FOR) codes, the search results will include records matching
+                        "Earth Science" across all tabs, even if you're not currently viewing that specific tab.</p>
+                    <p>Some filters are specifically designed for one record type and will not be available when switching
+                        to other tabs. For instance, the “Funding provider“ filter is only available for funded activities. </p>
+                    <p>&nbsp;</p>
+                    <h3 id="select-remove-filters">Select and remove filter(s)</h3>
+
+                    <ul class="list-bullet">
+                        <li>Review the available filters in the faceted search panel. The number behind each entry
+                            represents the number of datasets that will be returned after applying this search condition.</li>
+                        <li>Click on the desired filter entry to add it to your search criteria.</li>
+                        <li>As you select filters, both the search results and the faceted search panel will be dynamically
+                            updated to reflect your selections. For example, if you select "Earth Science" as one of the
+                            Field of Research (FOR) codes, the faceted search will update and display entries that match "Earth Science" exclusively.</li>
+                        <li>You can review your selected filter options in the “Current Selection“ section. To remove any
+                            filter, simply click on the entry. The search result page and the available filter
+                            options will be updated automatically.</li>
+                    </ul>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+
+</html>

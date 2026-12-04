@@ -1,0 +1,71 @@
+/**
+ * Initial state, hidden off screen
+ */
+.clicky-menu ul {
+    list-style-type: none;
+    position: absolute;
+    border:0;
+    margin:0;
+    padding:0;
+    top: 100%;
+    left: 0;
+    z-index:99;
+    visibility: hidden; /*[1]*/
+}
+
+/**
+ * No JS fallback
+ *
+ * Triggers menus on hover rather than click. Supports keyboard navigation in modern browsers.
+ */
+.clicky-menu.no-js li:hover > ul {
+    visibility: visible;
+}
+.clicky-menu.no-js li:focus-within > ul { /*[2]*/
+    visibility: visible;
+}
+
+/**
+ * Open/Close Menu Behavior with JS
+ */
+.clicky-menu ul[aria-hidden="false"] {
+    visibility: visible;
+}
+
+/* Prevent offscreen-submenus */
+.clicky-menu .sub-menu--right {
+    left: auto !important;
+    right: 0 !important;
+}
+
+.clicky-menu li {
+    list-style:none;
+    background-color: #f5f5f5;
+    background-image:none;
+    background-position:0;
+    padding: 3px 20px;
+    font-size:16px;
+    color: black;
+}
+
+.clicky-menu li:hover {
+    background-color: #00A2C4 !important;
+    color: white;
+    cursor: pointer;
+}
+
+#selection{
+    list-style:none;
+}
+
+#selection li:hover {
+    cursor: pointer;
+}
+
+
+/**
+ * Footnotes
+ *
+ * [1] Using visibility instead of display allows for easier transitions and animation of submenus
+ * [2] Must be a separate ruleset so that hover works in non-modern browsers
+ */

@@ -1,0 +1,305 @@
+<!DOCTYPE HTML>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout.html :: layout(~{::title}, ~{::section})}">
+
+<head>
+    <title>Style Guide | Research Link Australia</title>
+</head>
+
+<body>
+    <section class="section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="#">Home</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Style Guide</li>
+                        </ol>
+                    </nav>
+                    <h1 class="page-title">Style Guide</h1>
+                    <h2 class="page-subtitle">This page contains examples of web elements styled to match the ARDC theme and is based on the <a href="https://getbootstrap.com/">Bootstrap 5</a> framework. Some of the frameworks components are customized and shown below, but more code snippets for components, form elements and utility classes can be found on the <a href="https://getbootstrap.com/docs/5.0/getting-started/introduction/">Bootstrap 5 docs</a>.</h2>
+                    
+                    <hr class="my-4">
+
+                    <h3>ARDC Colours</h3>
+                    <p class="display-4"><i class="fa fa-square text-blue"></i> Blue (.text-blue or .bg-blue)</p>
+                    <p class="display-4"><i class="fa fa-square text-pink"></i> Pink (.text-pink or .bg-pink)</p>
+                    <p class="display-4"><i class="fa fa-square text-yellow"></i> Yellow (.text-yellow or .bg-yellow)</p>
+                    <p class="display-4"><i class="fa fa-square text-purple"></i> Purple (.text-purple or .bg-purple)</p>
+                    <p class="display-4"><i class="fa fa-square text-navy"></i> People (.text-navy or .bg-navy)</p>
+                    <p class="display-4"><i class="fa fa-square text-green"></i> Planet (.text-green or .bg-green)</p>
+                    <p class="display-4"><i class="fa fa-square text-orange"></i> HASS (.text-orange or .bg-orange)</p>
+
+                    <hr class="my-4">
+
+                    <h3>Typography</h3>
+                    <h1>Heading 1</h1>
+                    <h2>Heading 2</h2>
+                    <h3>Heading 3</h3>
+                    <h4>Heading 4</h4>
+                    <h5>Heading 5</h5>
+                    <h6>Heading 6</h6>
+                    <h2 class="text-uppercase">Uppercase Heading</h2>
+                    <p>Sed egestas, ante et <a href>vulputate volutpat</a>, eros pede semper est, vitae luctus metus
+                        libero eu augue.
+                        Morbi purus libero, faucibus adipiscing, commodo quis, gravida id, est. Sed lectus. Praesent
+                        elementum hendrerit
+                        <a href>tortor</a>. Sed semper lorem at felis. Vestibulum volutpat, lacus a ultrices sagittis,
+                        mi neque euismod
+                        dui, eu pulvinar nunc sapien ornare nisl. Phasellus pede arcu, dapibus eu, fermentum et, dapibus
+                        sed, urna.
+                    </p>
+
+                    <hr class="my-4">
+
+                    <h3>Unordered list</h3>
+                    <ul class="list-bullet">
+                        <li>Lorem ipsum dolor sit amet, consectetuer adipiscing elit.</li>
+                        <li>Aliquam tincidunt mauris eu risus.</li>
+                        <li>Vestibulum auctor dapibus neque.</li>
+                    </ul>
+
+                    <hr class="my-4">
+
+                    <h3>Ordered list</h3>
+                    <ol>
+                        <li>Lorem ipsum dolor sit amet, consectetuer adipiscing elit.</li>
+                        <li>Aliquam tincidunt mauris eu risus.</li>
+                        <li>Vestibulum auctor dapibus neque.</li>
+                    </ol>
+
+                    <hr class="my-4">
+
+                    <h3>Buttons and Inputs</h3>
+                    <div class="my-3">
+                        <button type="button" class="btn btn-primary">Primary</button>
+                        <button type="button" class="btn btn-secondary">Secondary</button>
+                        <button type="button" class="btn btn-success">Success</button>
+                        <button type="button" class="btn btn-danger">Danger</button>
+                        <button type="button" class="btn btn-warning">Warning</button>
+                        <button type="button" class="btn btn-info">Info</button>
+                        <button type="button" class="btn btn-light">Light</button>
+                        <button type="button" class="btn btn-dark">Dark</button>
+                    </div>
+                    
+                    <div class="my-3">
+                        <button type="button" class="btn btn-outline-primary">Primary</button>
+                        <button type="button" class="btn btn-outline-secondary">Secondary</button>
+                        <button type="button" class="btn btn-outline-success">Success</button>
+                        <button type="button" class="btn btn-outline-danger">Danger</button>
+                        <button type="button" class="btn btn-outline-warning">Warning</button>
+                        <button type="button" class="btn btn-outline-info">Info</button>
+                        <button type="button" class="btn btn-outline-light">Light</button>
+                        <button type="button" class="btn btn-outline-dark">Dark</button>
+                    </div>
+                    <div class="my-3">
+                        <a href="#" class="btn btn-link">Explore</a>
+                    </div>
+                    
+                    <form class="my-3">
+                        <div class="form-group">
+                            <label for="exampleInputEmail1" class="form-label">Email address</label>
+                            <input type="email" class="form-control" id="exampleInputEmail1"
+                                aria-describedby="emailHelp" placeholder="Enter email">
+                            <small id="emailHelp" class="form-text text-muted">We'll never share your email with
+                                anyone else.</small>
+                        </div>
+                    </form>
+
+                    <hr class="my-4">
+
+                    <h3>Accordion</h3>
+                    <div class="my-2">
+                        <div class="accordion" id="accordionPanelsStayOpenExample">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="panelsStayOpen-headingOne">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#panelsStayOpen-collapseOne" aria-expanded="true"
+                                        aria-controls="panelsStayOpen-collapseOne">
+                                        Accordion Item #1
+                                    </button>
+                                </h2>
+                                <div id="panelsStayOpen-collapseOne" class="accordion-collapse collapse show"
+                                    aria-labelledby="panelsStayOpen-headingOne">
+                                    <div class="accordion-body">
+                                        <strong>This is the first item's accordion body.</strong> It is shown by default, until the collapse
+                                        plugin adds the appropriate classes that we use to style each element. These classes control the overall
+                                        appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with
+                                        custom CSS or overriding our default variables. It's also worth noting that just about any HTML can go
+                                        within the <code>.accordion-body</code>, though the transition does limit overflow.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="panelsStayOpen-headingTwo">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#panelsStayOpen-collapseTwo" aria-expanded="false"
+                                        aria-controls="panelsStayOpen-collapseTwo">
+                                        Accordion Item #2
+                                    </button>
+                                </h2>
+                                <div id="panelsStayOpen-collapseTwo" class="accordion-collapse collapse"
+                                    aria-labelledby="panelsStayOpen-headingTwo">
+                                    <div class="accordion-body">
+                                        <strong>This is the second item's accordion body.</strong> It is hidden by default, until the collapse
+                                        plugin adds the appropriate classes that we use to style each element. These classes control the overall
+                                        appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with
+                                        custom CSS or overriding our default variables. It's also worth noting that just about any HTML can go
+                                        within the <code>.accordion-body</code>, though the transition does limit overflow.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="panelsStayOpen-headingThree">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#panelsStayOpen-collapseThree" aria-expanded="false"
+                                        aria-controls="panelsStayOpen-collapseThree">
+                                        Accordion Item #3
+                                    </button>
+                                </h2>
+                                <div id="panelsStayOpen-collapseThree" class="accordion-collapse collapse"
+                                    aria-labelledby="panelsStayOpen-headingThree">
+                                    <div class="accordion-body">
+                                        <strong>This is the third item's accordion body.</strong> It is hidden by default, until the collapse
+                                        plugin adds the appropriate classes that we use to style each element. These classes control the overall
+                                        appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with
+                                        custom CSS or overriding our default variables. It's also worth noting that just about any HTML can go
+                                        within the <code>.accordion-body</code>, though the transition does limit overflow.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <h3>Cards</h3>
+                    <div class="row">
+                        <div class="col-12 col-md-6 col-lg-3">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h2 class="card-title">Card with link</h2>
+                                    <p class="card-text">Some quick example text to build on the card title and make
+                                        up the bulk of the card's content.</p>
+                                    <a href="#" class="card-link"><span class="card-link-btn">Card link</span></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 col-lg-3">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h2 class="card-title">Card without link</h2>
+                                    <p class="card-text">Some quick example text to build on the card title and make
+                                        up the bulk of the card's content.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 col-lg-3">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <div class="card-labels">
+                                        <span class="badge-theme badge-people">People</span>
+                                        <span class="badge-label">Researcher</span>
+                                    </div>
+                                    <h4 class="card-title">Card with grey background</h4>
+                                    <h6 class="card-subtitle mb-2 text-muted">Card subtitle</h6>
+                                    <p class="card-text">Some quick example text to build on the card title and make
+                                        up the bulk of the card's content.</p>
+                                    <a href="#" class="card-link"><span class="card-link-btn">Card link</span></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 col-lg-3">
+                            <div class="card bg-white">
+                                <div class="card-img-top"><img th:src="@{/images/thumbnail_researcher.jpg}"
+                                        alt="Card with image."></div>
+                                <div class="card-body">
+                                    <h4 class="card-title">Card with image</h4>
+                                    <p class="card-text">Some quick example text to build on the card title and make
+                                        up the bulk of the card's content.</p>
+                                    <a href="#" class="card-link"><span class="card-link-btn">Card link</span></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <h3>Modal</h3>
+                    <div class="my-2">
+                        <!-- Button trigger modal -->
+                        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                            Launch large modal
+                        </button>
+
+                        <p class="mt-3"><span class="badge bg-secondary">Note</span> Modal can be different sizes such as extra large (.modal-xl), large (.modal-lg) and small (.modal-sm).</p>
+
+                        <!-- Modal -->
+                        <div class="modal modal-lg fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="exampleModalLabel">Modal title</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    ...
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                    <button type="button" class="btn btn-primary">Save changes</button>
+                                </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <h3>Tooltips & Popovers</h3>
+                    <div class="my-2">
+                        <p>Placeholder text to demonstrate some <a href="#" data-bs-toggle="tooltip" title="" data-bs-original-title="Default tooltip">inline links</a> with tooltips.</p>
+                        <button type="button" class="btn btn-secondary btn-sm" data-bs-toggle="tooltip" data-bs-placement="top" title="Tooltip on top">
+                            Tooltip on top
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-sm" data-bs-toggle="tooltip" data-bs-placement="right" title="Tooltip on right">
+                            Tooltip on right
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-sm" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Tooltip on bottom">
+                            Tooltip on bottom
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-sm" data-bs-toggle="tooltip" data-bs-placement="left" title="Tooltip on left">
+                            Tooltip on left
+                        </button>
+                    </div>
+                    <div>
+                        <button type="button" class="btn btn-lg btn-danger" data-bs-toggle="popover" title="Popover title" data-bs-content="And here's some amazing content. It's very engaging. Right?">Click to toggle popover</button>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <h3>Pagination</h3>
+                    <nav class="my-2" aria-label="Page navigation example">
+                        <ul class="pagination">
+                            <li class="page-item">
+                                <a class="page-link" href="#" aria-label="Previous">
+                                    <span aria-hidden="true"><i class="fa fa-arrow-left"></i></span>
+                                </a>
+                            </li>
+                            <li class="page-item"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item active"><a class="page-link" href="#">2</a></li>
+                            <li class="page-item"><a class="page-link" href="#">3</a></li>
+                            <li class="page-item">
+                                <a class="page-link" href="#" aria-label="Next">
+                                    <span aria-hidden="true"><i class="fa fa-arrow-right"></i></span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>

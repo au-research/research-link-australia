@@ -1,0 +1,49 @@
+<!-- ARDC header and navigation -->
+<section id="navbar" class="sticky-top">
+    <nav id="navbar-top" class="navbar navbar-expand-lg navbar-light bg-white">
+        <div class="container-xl">
+            <a th:href="@{/}" class="navbar-brand">
+                <img th:src="@{/images/ardc-logo.svg}" alt="ARDC Research Link Australia" height="40" class="d-inline-block align-text-center me-2">
+                <span class="d-none d-sm-inline-block">Research Link Australia </span> &nbsp; <span class="badge bg-blue text-white">BETA</span>
+
+                <span class="d-inline-block d-sm-none">Research<br />Link<br />Australia</span>
+            </a>
+
+            <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#nav-portal" aria-controls="nav-portal" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+    
+            <div class="collapse navbar-collapse" id="nav-ardc">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://ardc.edu.au/news-and-events/subscribe/" target="_blank">ARDC Newsletter Subscribe</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://ardc.edu.au/contact-us/" target="_blank">Contact Us</a>
+                    </li>
+                    <li class="nav-item d-flex align-items-center">
+                        <a class="nav-icon icon-twitter ms-2" href="https://twitter.com/ARDC_AU" target="_blank"><i class="fab fa-x-twitter"></i>
+                        <a class="nav-icon icon-linkedin ms-2" href="https://www.linkedin.com/company/australian-research-data-commons/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                        <a class="nav-icon icon-youtube ms-2" href="https://www.youtube.com/c/ARDC_AU" target="_blank"><i class="fab fa-youtube"></i></a>
+                        <a class="nav-icon icon-contact ms-2" href="https://ardc.edu.au/contact-us" target="_blank"><i class="fa fa-envelope"></i></a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <nav id="navbar-bottom" class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container-xl">
+            <!-- <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav-portal" aria-controls="nav-portal" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button> -->
+            <div class="collapse navbar-collapse" id="nav-portal">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a th:href="@{/}" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a th:href="@{/about}" class="nav-link">About</a></li>
+                    <li class="nav-item ms-lg-auto"><a class="nav-link nav-cta" th:href="@{/dashboardList/published}">Explore Collaborations</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</section>

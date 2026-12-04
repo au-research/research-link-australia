@@ -1,0 +1,122 @@
+# =============================================================================
+# Research Link Australia (RLA) Portal - application configuration
+#
+# Copy this file to `application.properties` in the same directory (it is
+# gitignored), or let Docker use it as-is. Every value of the form
+# ${ENV_VAR:default} can be overridden with an environment variable.
+#
+# The defaults match the local RLA registry stack (see README.md). They are
+# for LOCAL DEVELOPMENT ONLY.
+# =============================================================================
+
+# --- Server ------------------------------------------------------------------
+server.port=${SERVER_PORT:8090}
+server.servlet.context-path=/
+server.tomcat.use-relative-redirects=true
+
+# --- Portal / OpenAPI info ---------------------------------------------------
+app.name=Research Link Australia (RLA) Portal
+app.version=1.0
+app.description=Research Link Australia - Portal
+app.url=/
+# "production" enables search-engine indexing via robots.txt and hides the
+# environment banner shown at the top of every page
+app.environment=${APP_ENVIRONMENT:Local}
+app.contact-name=ARDC
+app.contact-email=services@ardc.edu.au
+app.contact-url=https://ardc.edu.au
+app.portal_name=researchlink
+
+# Directory served for /sitemap* and /robots.txt
+app.data_path=${RLA_PORTAL_DATA_PATH:/tmp/rla-portal/}
+
+# --- Elasticsearch (indices built by the RLA registry) ------------------------
+elasticsearch.host=${ES_HOST:localhost}
+elasticsearch.port=${ES_PORT:9200}
+
+# --- JSON API authentication (/search/researchers|grants|organisations) -------
+# Tokens are issued by the RLA registry (POST /rla/api/admin/jwt/generate) and
+# stored in its Redis. jwt.secret MUST equal the registry's JWT_SECRET.
+jwt.secret=${JWT_SECRET:local-dev-jwt-secret-change-me-0123456789}
+redis.host=${REDIS_HOST:localhost}
+redis.port=${REDIS_PORT:6379}
+
+# --- Kibana dashboards (optional: /dashboardList, /dashboard) -----------------
+# kibana_url is embedded in the browser; internal_kibana_url is called by the
+# server. Without a Kibana the dashboard lists are simply empty.
+app.kibana_url=${KIBANA_URL:http://localhost:5601/kibana/}
+app.internal_kibana_url=${KIBANA_INTERNAL_URL:http://localhost:5601/kibana/}
+
+# --- Search ------------------------------------------------------------------
+# Search tabs shown in the main search selector - Label:target
+app.target_filters= Researcher :researcher,\
+                    Funding :funding,\
+                    Organisation :company
+
+# Facets per index - Heading:Elasticsearch field
+app.portal_facet_researcher = Field of Research:summary.forSubjects,\
+                            Socio-Economic Objective:summary.seoSubjects,\
+                            Current Organisation:currentOrganisationName,\
+                            Country:countryCodes.keyword,\
+                            Australian State/Territory:stateCodes.keyword
+
+app.portal_facet_organisation = Field of Research:summary.forSubjects,\
+                                Socio-Economic Objective:summary.seoSubjects,\
+                                Country:countryCodes.keyword,\
+                                Type:abrTypeRaw,\
+                                Australian State/Territory:stateCodes.keyword
+
+app.portal_facet_grant = Field of Research:summary.forSubjects,\
+                        Socio-Economic Objective:summary.seoSubjects,\
+                        Funding Provider:funder.keyword,\
+                        Status:status,\
+                        Scheme:fundingScheme,\
+                        Country:countryCodes.keyword,\
+                        Australian State/Territory:stateCodes.keyword
+
+# Advanced search fields per index - Label:field
+app.advanced_search_researcher = Research Topic :research-topic,\
+                    First Name :firstName,\
+                    Last Name :lastName,\
+                    Publication Title :publications.title
+
+app.advanced_search_organisation = Research Topic :research-topic,\
+                    Location :stateCodes,\
+                    Organisation Type :type
+
+app.advanced_search_grant = Research Topic :research-topic,\
+                    Funding Status :status
+
+# Maximum number of items per facet. Required: the code default (0) is
+# rejected by Elasticsearch.
+app.max_facet_size=30
+
+# --- Vocabulary files ---------------------------------------------------------
+# CSVs are read from the FILE SYSTEM. The default directory is relative to the
+# repository root, so start the jar from there, or set RLA_CODE_FILES_DIR to an
+# absolute path (the Docker image does this).
+anzsrc_1998_file_path=${RLA_CODE_FILES_DIR:src/main/resources/codeFiles}/ANZSRC_1998_ForCodes.csv
+anzsrc_2008_file_path=${RLA_CODE_FILES_DIR:src/main/resources/codeFiles}/ANZSRC_2008_ForCodes.csv
+anzsrc_2020_file_path=${RLA_CODE_FILES_DIR:src/main/resources/codeFiles}/ANZSRC_2020_ForCodes.csv
+seo_1998_file_path=${RLA_CODE_FILES_DIR:src/main/resources/codeFiles}/SEO_1998_Codes.csv
+seo_2008_file_path=${RLA_CODE_FILES_DIR:src/main/resources/codeFiles}/SEO_2008_Codes.csv
+seo_2020_file_path=${RLA_CODE_FILES_DIR:src/main/resources/codeFiles}/SEO_2020_Codes.csv
+country_codes_file_path=${RLA_CODE_FILES_DIR:src/main/resources/codeFiles}/country_codes.csv
+# Read from the CLASSPATH (packaged in the jar) - keep this relative
+tooltips_json_file_path=codeFiles/tooltips.json
+
+# --- OpenAPI / Swagger UI (/swagger-ui/index.html) ----------------------------
+springdoc.packages-to-scan=au.edu.ardc.rla.controller
+
+# --- Actuator ----------------------------------------------------------------
+management.endpoints.web.exposure.include=health, info, metrics, prometheus
+management.endpoint.metrics.enabled=true
+
+# --- Static resources ---------------------------------------------------------
+spring.web.resources.chain.strategy.content.enabled=true
+spring.web.resources.chain.strategy.content.paths=/js/**,/css/*.css
+spring.web.resources.static-locations=classpath:/static/,file:${RLA_PORTAL_DATA_PATH:/tmp/rla-portal/}
+spring.web.resources.cache.cachecontrol.max-age=365d
+spring.web.resources.cache.cachecontrol.no-cache=false
+spring.web.resources.cache.cachecontrol.no-store=false
+spring.web.resources.cache.cachecontrol.cache-public=true

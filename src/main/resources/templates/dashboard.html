@@ -1,0 +1,15 @@
+<!DOCTYPE HTML>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout.html :: layout(~{::title}, ~{::section})}">
+<head>
+  <title th:text="View">ARDC Research Link Australia</title>
+</head>
+<body>
+<section class="section">
+  <div class="container-fluid">
+    <div class="row">
+      <iframe th:src="${src}" height="1620" width="100%"></iframe>
+    </div>
+  </div>
+</section>
+</body>

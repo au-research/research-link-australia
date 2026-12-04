@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout.html :: layout(~{::title}, ~{::section})}">
+<head>
+    <meta charset="UTF-8">
+    <title>Search | Research Link Australia</title>
+
+    <script>
+
+    </script>
+</head>
+
+<body>
+
+<section class="banner-with-search pt-4">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="banner-search-box">
+                    <form role="search" method="get" th:action="@{/search}">
+                        <div class="input-group">
+                            <input type="hidden" id="target" th:value="${target}" name="target">
+                            <input id="advance-search" type="hidden" value="" name="aq" />
+                            <span th:each="tf: ${targetFilters}">
+                                <button th:if="${tf.fieldValue}==${target}"
+                                    class="btn btn-secondary rounded-0 dropdown-toggle" type="button"
+                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                    <span th:text="${tf.title}" id="selected-option"></span>
+                                </button>
+                                <ul id="search-type-selector" class="dropdown-menu">
+                                    <li th:each="tf: ${targetFilters}" class="search-type"
+                                        th:attr="data-value=${tf.fieldValue},data-title=${tf.title}">
+                                        <a class="dropdown-item search-dropdown" href="#"
+                                            th:attr="data-value=${tf.fieldValue},data-title=${tf.title}">
+                                            <span th:text="${tf.title}" id="selected"></span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </span>
+                            <input id="search" type="text" name="q" class="form-control" th:value="${searchText}"  placeholder="Search by researcher's name or research expertise" />
+                            <button id="submitBtn" class="btn btn-purple rounded-0" type="submit" value="Search">
+                                <i class="fa fa-search"></i> <span class="d-none d-md-inline">Search</span>
+                            </button>
+                        </div>
+                        <div class="mt-4 d-flex justify-content-between">
+                            <p class="mb-0">Need help searching? View our <a th:href="@{/searchGuide}">Search Guide.</a></p>
+                            <p class="mb-0"><a href="#" id="advancedSearchButton">Advanced Search</a></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="section">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 col-md-4 col-lg-3">
+                <div class="card filter-panel search-type" >
+                   <div class="card-title">Current Selection</div>
+                        <div class="card-body" style="min-height: auto;" th:if="${currentFilter!=Null && currentFilter.isEmpty() && currentAdvanceFilter!=Null && currentAdvanceFilter.isEmpty()}"> Showing all data.</div>
+                        <div class="card-body" style="min-height: auto;" >
+                            <div th:if="${!currentFilter.isEmpty()}">
+                                <div class="filter-link" th:each="cf: ${currentFilter}">
+                                    <a class="btn btn-sm btn-light" th:if= "${cf.getValue()=='q'}" th:href="@{/search(target=${target},fq=${filterQuery},aq=${advanceQuery},q='',rpn=${rpn},fpn=${fpn},cpn=${cpn})}" title="Remove filter">
+                                        <i class="fa fa-times text-danger"></i>
+                                        <span th:text="${cf.getKey()}"></span>
+                                    </a>
+                                    <a class="btn btn-sm btn-light" th:if= "${cf.getValue()!='q'}" th:href="@{/search(target=${target},fq=${cf.getValue()},aq=${advanceQuery},q=${searchText},rpn=${rpn},fpn=${fpn},cpn=${cpn})}" title="Remove filter">
+                                        <i class="fa fa-times text-danger"></i>
+                                        <span th:text="${cf.getKey()}"></span>
+                                    </a>
+                                </div>
+                                <a class="filter-link" th:href="@{/search(target=${target},fq='',aq='',q='',rpn=${rpn},fpn=${fpn},cpn=${cpn})}">Clear All</a>
+                            </div>
+                            <div th:if="${!currentAdvanceFilter.isEmpty()}">
+                                <div class="filter-link" th:each="af: ${currentAdvanceFilter}">
+                                    <a class="btn btn-sm btn-light" th:if= "${af.getValue()!='q'}" th:href="@{/search(target=${target},fq=${filterQuery},aq=${af.getValue()},q=${searchText},rpn=${rpn},fpn=${fpn},cpn=${cpn})}" title="Remove filter">
+                                        <i class="fa fa-times text-danger"></i>
+                                        <span th:text="${af.getKey()}"></span>
+                                    </a>
+                                </div>
+                                <a class="filter-link" th:href="@{/search(target=${target},fq='',aq='',q='',rpn=${rpn},fpn=${fpn},cpn=${cpn})}">Clear All</a>
+                            </div>
+                        </div>
+                </div>
+
+                <div class="card filter-panel search-type" th:each="agg: ${aggregations}" th:attr="value=${agg.field},title=${agg.label}">
+                    <div class="card-title" >
+                       Filter by <span th:text="${agg.label}"></span> <i th:id="${'f_s_'+agg.field}" class="fa fa-info-circle icon"
+                           data-bs-toggle="popover"  tabindex="0" th:attr="data-bs-content=${tooltips.getTooltipForId('f_r_'+agg.field)}"
+                           data-bs-placement="top" data-bs-trigger="hover focus" data-bs-html="true"> </i>
+                    </div>
+                        <div class="card-body" th:if="${agg.buckets.isEmpty()} ">
+                            Search did not return any results.
+                        </div>
+
+                        <div class="card-body">
+                            <div class="filter-link" th:each="b: ${agg.buckets}"
+                                th:attr="value=${b.value},title=${b.label}" th:if="${agg.field}!='stateCodes'">
+                                <a th:if="${filterQuery != ''}"
+                                    th:href="@{/search(target=${target}, fq=${filterQuery + ',' + agg.field + ':' + b.value}, q=${searchText}, aq=${advanceQuery})}"
+                                    class="tclabel" id="${b.key}" th:text="${b.label} + '  (' + ${b.count} + ')'"></a>
+                                <a th:if="${filterQuery == ''}"
+                                    th:href="@{/search(target=${target}, fq=${agg.field + ':' + b.value}, q=${searchText},aq=${advanceQuery})}"
+                                   class="tclabel" id="${b.key}" th:text="${b.label} + '  (' + ${b.count} + ')'"></a>
+                            </div>
+                            <div class="filter-link" th:each="b: ${agg.buckets}"
+                                 th:attr="value=${b.value},title=${b.label}" th:if="${agg.field}=='stateCodes'">
+                                <a th:if="${filterQuery != ''}"
+                                   th:href="@{/search(target=${target}, fq=${filterQuery + ',' + agg.field + ':' + b.value}, q=${searchText}, aq=${advanceQuery})}"
+                                   id="${b.key}" th:text="${b.label} + '  (' + ${b.count} + ')'"></a>
+                                <a th:if="${filterQuery == ''}"
+                                   th:href="@{/search(target=${target}, fq=${agg.field + ':' + b.value}, q=${searchText},aq=${advanceQuery})}"
+                                   id="${b.key}" th:text="${b.label} + '  (' + ${b.count} + ')'"></a>
+                            </div>
+                        </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-8 col-lg-9">
+                <nav class="nav-bar mb-4">
+                    <div class="nav nav-tabs nav-fill" id="nav-tab" role="tablist">
+                        <li class="nav-item"
+                            data-bs-toggle="popover" th:attr="data-bs-content=${tooltips.getTooltipForId('researcher')}"
+                            data-bs-placement="top" data-bs-trigger="hover" data-bs-html="true">
+
+                                <a th:if="${researchers}"
+                                    th:href="@{/search(target='researcher',fq=${filterQuery},aq=${advanceQuery},q=${searchText},rpn=${rpn},fpn=${fpn},cpn=${cpn})}"
+                                    class="flex-sm-fill text-sm-center nav-link active" id="nav-researchers-tab"
+                                    data-bs-target="#nav-researchers" type="button" role="tab" aria-controls="nav-researchers"
+                                    aria-selected="true" th:text="'Researchers (' + ${totalResearcherCount} + ')'">
+                                </a>
+
+                                <a th:if="!${researchers}" th:text="'Researchers (' + ${totalResearcherCount} + ')'"
+                                    th:href="@{/search(target='researcher',ts=true,fq=${filterQuery},aq=${advanceQuery},q=${searchText},rpn=${rpn},fpn=${fpn},cpn=${cpn})}"
+                                    class="flex-sm-fill text-sm-center nav-link" id="nav-researchers-tab-2"
+                                    data-bs-target="#nav-researchers" type="button" role="tab" aria-controls="nav-researchers"
+                                    aria-selected="true">
+                                </a>
+                        </li>
+
+
+                        
+                        <li class="nav-item"
+                            data-bs-toggle="popover" th:attr="data-bs-content=${tooltips.getTooltipForId('funded_activity')}"
+                            data-bs-placement="top" data-bs-trigger="hover" data-bs-html="true">
+
+                            <a th:if="${grants}"
+                                th:href="@{/search(target='funding',fq=${filterQuery},aq=${advanceQuery},q=${searchText},rpn=${rpn},fpn=${fpn},cpn=${cpn})}"
+                                class="flex-sm-fill text-sm-center nav-link active" id="nav-fundings-tab"
+                                role="tab" aria-controls="nav-fundings" data-bs-target="#nav-fundings" aria-selected="false"
+                                th:text="'Funded Activities (' + ${totalGrantCount} + ')'"
+                                >
+                            </a>
+
+                            <a th:if="!${grants}" th:text="'Funded Activities (' + ${totalGrantCount} + ')'"
+                                th:href="@{/search(target='funding',ts=true,fq=${filterQuery},aq=${advanceQuery},q=${searchText},rpn=${rpn},fpn=${fpn},cpn=${cpn})}"
+                                class="flex-sm-fill text-sm-center nav-link" id="nav-fundings-tab-2" role="tab"
+                                aria-controls="nav-fundings" data-bs-target="#nav-fundings" aria-selected="false">
+                            </a>
+                        </li>
+
+                        <li class="nav-item"
+                            data-bs-toggle="popover" th:attr="data-bs-content=${tooltips.getTooltipForId('organisation')}"
+                            data-bs-placement="top" data-bs-trigger="hover" data-bs-html="true">
+
+                            <a th:if="${organisations}"
+                               th:href="@{/search(target='company',fq=${filterQuery},aq=${advanceQuery},q=${searchText},rpn=${rpn},fpn=${fpn},cpn=${cpn})}"
+                               class="flex-sm-fill text-sm-center nav-link active" id="nav-organisations-tab"
+                               data-bs-target="#nav-organisations" role="tab" aria-controls="nav-organisations"
+                               aria-selected="false" th:text="'Organisations (' + ${totalOrganisationCount} + ')'">
+                            </a>
+
+                            <a th:if="!${organisations}" th:text="'Organisations (' + ${totalOrganisationCount} + ')'"
+                               th:href="@{/search(target='company',ts=true,fq=${filterQuery},aq=${advanceQuery},q=${searchText},rpn=${rpn},fpn=${fpn},cpn=${cpn})}"
+                               class="flex-sm-fill text-sm-center nav-link" id="nav-organisations-tab-2"
+                               data-bs-target="#nav-organisations" role="tab" aria-controls="nav-organisations"
+                               aria-selected="false">
+                            </a>
+                        </li>
+                    </div>
+                </nav>
+                <div class="tab-content results" id="nav-tabContent">
+
+                    <!---------- Researchers ---------->
+                    <div class="tab-pane fade active show" id="nav-researchers" role="tabpanel" aria-labelledby="nav-researchers-tab">
+                        <div th:if="${researchers!= null && researchers.isEmpty()}">
+                            <div>
+                                Your search did not return any results in Researchers.
+                                <p>Please check if there are any results in <strong>Funded Activities</strong> or <strong>Organisations</strong>.</p>
+                                <br>
+                                <p>Some suggestion for searching in Research Link Australia</p>
+                            </div>
+                            <ul>
+                                <li>Make sure that all words are spelled correctly</li>
+                                <li>Try using different or more general search keywords</li>
+                            </ul>
+                        </div>
+                        <div th:if="${target == 'researcher'}">
+                            <p class="fst-italic"><small>
+                            The sequence of this search result does not indicate the ranking of researchers in the searched topic area.
+                            However, it does reflect those who have received grants or published manuscripts related to the searched area.
+                            </small></p>
+                        </div>
+                        <div th:each="researcher : ${researchers}">
+                            <div class="card bg-light mb-2">
+                                <div class="card-body">
+                                    <div class="card-labels">
+                                        <span class="badge-label">Researcher</span>
+                                    </div>
+                                    <h3 th:text="${#strings.capitalizeWords(researcher.getFullName())}"></h3>
+                                    <div class="clearfix"></div>
+                                    <h6 class="card-subtitle mb-2 text-muted">
+                                        <span th:each="orgName, index : ${researcher.getCurrentOrganisationName()}" th:if="${index.index < 2}">
+                                            <span  class="tclabel" th:text="${index.current}"></span>
+                                            <span th:if="!${index.last || index.index==1}">, </span>
+                                        </span>
+                                    </h6>
+                                    <dl class="row mt-3">
+                                        <dt class="col-sm-3">ORCID Profile</dt>
+                                        <dd class="col-sm-9">
+                                            <a class="z-3 position-relative" th:href="${'https://orcid.org/'+researcher.getOrcid()}" target="_blank">
+                                                <span th:text="${researcher.getOrcid()}"></span>
+                                                <i class="fa fa-external-link-alt"></i>
+                                            </a>
+                                        <dt th:if="${researcher.getSummary().getPublicationCount() > 0}" class="col-sm-3">Publications</dt>
+                                        <dd th:if="${researcher.getSummary().getPublicationCount() > 0}" class="col-sm-9"
+                                            th:text="${researcher.getSummary().getPublicationCount()}">
+                                        </dd>
+                                        <dt th:if="${researcher.getSummary().getGrantCount() > 0}" class="col-sm-3">Grants Awarded</dt>
+                                        <dd th:if="${researcher.getSummary().getGrantCount() > 0}" class="col-sm-9"
+                                            th:text="${researcher.getSummary().getGrantCount()}">
+                                        </dd>
+                                        <dt>
+                                            <span th:if="${researcher.getSummary().getVocabs().size() == 1}">
+                                                Top 1 Research Topic
+                                            </span>
+                                            <span th:if="${researcher.getSummary().getVocabs().size() > 1 and researcher.getSummary().getVocabs().size() <= 5}">
+                                                Top <span th:text="${researcher.getSummary().getVocabs().size()}"></span> Research Topics
+                                            </span>
+                                            <span th:if="${researcher.getSummary().getVocabs().size() > 5}">
+                                                Top 5 Research Topics
+                                            </span>
+                                        </dt>
+                                        <dd class="col-sm-9">
+                                            <span th:each="subject, iterStat : ${researcher.getSummary().getVocabs()}" th:if="${iterStat.index < 5}">
+                                                <span class="tclabel" th:text="${subject.getLabel()} + ' (' + ${subject.getCount()} +')'"></span><span th:if="!${iterStat.index == 4 or iterStat.last}"> | </span>
+                                            </span>
+                                        </dd>
+                                    </dl>
+                                    <a class="card-link" th:href="@{/view/researcher(id=${researcher.getId()})}"><span class="card-link-btn">More information</span></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!---------- Fundings ---------->
+                    <div class="tab-pane fade active show" id="nav-fundings" role="tabpanel" aria-labelledby="nav-fundings-tab">
+                        <div th:if="${grants!= null && grants.isEmpty()}">
+                            <div>
+                                Your search did not return any results in Funded Activities.
+                                <p>Please check if there are any results in <strong>Researchers</strong> or <strong>Organisations</strong>.</p>
+                                <br>
+                                <p>Some suggestion for searching in Research Link Australia</p>
+                            </div>
+                            <ul>
+                                <li>Make sure that all words are spelled correctly</li>
+                                <li>Try using different or more general search keywords</li>
+                            </ul>
+                        </div>
+                        <div th:each="grant : ${grants}">
+                            <div class="card bg-light mb-3">
+                                <div class="card-body">
+                                    <div class="card-labels">
+                                        <span th:if="${grant.getStatus()!=null} and ${grant.getStatus()=='Active'}" class="badge-theme badge-planet">Active</span>
+                                        <span class="badge-label">Funded Activity</span>
+                                    </div>
+                                    <h3 th:text="${#strings.capitalizeWords(grant.getTitle())}"></h3>
+                                    <div class="clearfix"></div>
+                                    <dl class="row">
+                                        <dt th:if="${grant.getFunder() != null && grant.getFunder() != ''}" class="col-sm-3">Funder</dt>
+                                        <dd th:if="${grant.getFunder() != null && grant.getFunder() != ''}" class="col-sm-9"
+                                            th:text="${grant.getFunder()}">
+                                        </dd>
+                                        <dt th:if="${ grant.getFundingAmount() != null && grant.getFundingAmount() > 0}" class="col-sm-3">Funding Amount</dt>
+                                        <dd th:if="${grant.getFundingAmount() != null && grant.getFundingAmount() > 0}" class="col-sm-9"
+                                            th:text="'$'+${#numbers.formatDecimal(grant.getFundingAmount(),0, 'COMMA', 2, 'POINT')}">
+                                        </dd>
+                                        <dt th:if="${ grant.getGrantSummary() != null && grant.getGrantSummary() != ''}" class="col-sm-3">Summary</dt>
+                                        <dd th:if="${ grant.getGrantSummary() != null && grant.getGrantSummary() != ''}" class="col-sm-9">
+
+                                             <span th:if="${#strings.length(grant.getGrantSummary()) > 500}">
+                                                <span th:id="${'shortTextId'+grant.getId()}"
+                                                      th:utext="${#strings.substring(grant.getGrantSummary(), 0, 500) + ' ....'}">
+                                                </span>
+                                                <span th:id="${'fullTextId'+grant.getId()}" style="display: none;" th:utext="${grant.getGrantSummary()}"></span></br>
+                                                 <a class="z-3 position-relative morebut"
+                                                    href="#"
+                                                    th:id="${'morebut'+grant.getId()}"
+                                                    th:data-shorttextid="'shortTextId' + ${grant.getId()}"
+                                                    th:data-fulltextid="'fullTextId' + ${grant.getId()}"
+                                                    th:data-lessbutid="'lessbut' + ${grant.getId()}">Read more</a>
+                                                   <a class="z-3 position-relative lessbut"
+                                                      href="#" style="display: none;"
+                                                      th:id="${'lessbut'+grant.getId()}"
+                                                      th:data-shorttextid="'shortTextId' + ${grant.getId()}"
+                                                      th:data-fulltextid="'fullTextId' + ${grant.getId()}"
+                                                      th:data-morebutid="'morebut' + ${grant.getId()}">Read less</a>
+
+                                                </span>
+
+                                            <span th:unless="${#strings.length(grant.getGrantSummary()) > 500}"
+                                                  th:utext="${grant.getGrantSummary()}"></span>
+                                        </dd>
+                                    </dl>
+
+                                    <a class="card-link" th:href="@{/view/grant(id=${grant.getId()})}">
+                                        <span class="card-link-btn">More information</span>
+                                    </a>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!---------- Organisations ---------->
+                    <div class="tab-pane fade active show" id="nav-organisations" role="tabpanel"
+                         aria-labelledby="nav-organisations-tab">
+                        <div th:if="${organisations!= null && organisations.isEmpty()}">
+                            <div>
+                                <br>
+                                Your search did not return any results in Organisations.
+                                <p>Please check if there are any results in <strong>Researchers</strong> or <strong>Funded Activities</strong>.
+                                </p>
+                                <br>
+                                <p>Some suggestion for searching in Research Link Australia</p>
+                            </div>
+                            <ul>
+                                <li>Make sure that all words are spelled correctly</li>
+                                <li>Try using different or more general search keywords</li>
+                            </ul>
+                        </div>
+                        <div th:if="${target == 'company'}">
+                            <p class="fst-italic"><small>
+                                The sequence of this search result does not indicate the ranking of organisations in the searched topic area.
+                                However, it does reflect those who have received grants or had researchers publish manuscripts related to the searched area.
+                            </small></p>
+                        </div>
+                        <div th:each="organisation : ${organisations}">
+                            <div class="card bg-light mb-3">
+                                <div class="card-body">
+                                    <div class="card-labels">
+                                        <span></span>
+                                        <span class="badge-label">Organisation</span>
+                                    </div>
+                                    <h3 class="tclabel" th:text="${organisation.getName()}"></h3>
+                                    <div class="clearfix"></div>
+                                    <dl class="row mt-3">
+                                        <dt th:if="${organisation.getAbn() != null}" class="col-sm-3">ABN</dt>
+                                        <dd th:if="${organisation.getAbn() != null}" class="col-sm-9">
+                                                <span  style="z-index: 9999">
+                                                <a class="z-3 position-relative" th:href="${'https://abr.business.gov.au/ABN/View?id='+organisation.getAbn()}" target="_blank">
+                                                    <span th:text="${organisation.getAbn()}"></span>
+                                                    <i class="fa fa-external-link-alt"></i>
+                                                </a>
+                                                </span>
+                                        </dd>
+                                        <dt th:if="${organisation.getRor() != null}" class="col-sm-3">ROR</dt>
+                                        <dd th:if="${organisation.getRor() != null}" class="col-sm-9">
+                                            <a class="z-3 position-relative" th:href="${'https://ror.org/'+organisation.getRor()}" target="_blank">
+                                                <span th:text="${organisation.getRor()}"></span>
+                                                <i class="fa fa-external-link-alt"></i>
+                                            </a>
+                                        </dd>
+                                        <dt th:if="${organisation.getSummary().getGrantCount() != null && organisation.getSummary().getGrantCount() !=0}" class="col-sm-3">Grant Count</dt>
+                                        <dd th:if="${organisation.getSummary().getGrantCount() != null && organisation.getSummary().getGrantCount() !=0}" class="col-sm-9"
+                                            th:text="${organisation.getSummary().getGrantCount()}">
+                                        </dd>
+                                        <dt th:if="${organisation.getSummary().getHighestFunding()!= null && organisation.getSummary().getHighestFunding() > 0}" class="col-sm-3">Highest Funding Involved</dt>
+                                        <dd th:if="${organisation.getSummary().getHighestFunding()!= null && organisation.getSummary().getHighestFunding() > 0}" class="col-sm-9"
+                                            th:text="'$'+${#numbers.formatDecimal(organisation.getSummary().getHighestFunding(),0, 'COMMA', 2, 'POINT')}">
+                                        </dd>
+                                        <!--dt class="col-sm-3">
+                                        <span th:if="${organisation.getSummary().getVocabs().size() == 1}">
+                                            Top 1 Research Topic
+                                        </span>
+                                        <span th:if="${organisation.getSummary().getVocabs().size() > 1 and organisation.getSummary().getVocabs().size() <= 5}">
+                                            Top <span th:text="${organisation.getSummary().getVocabs().size()}"></span> Research Topics
+                                        </span>
+                                        <span th:if="${organisation.getSummary().getVocabs().size() > 5}">
+                                            Top 5 Research Topics
+                                        </span>
+                                    </dt>
+                                        <dd-- class="col-sm-9">
+                                            <span th:each="subject, iterStat : ${organisation.getSummary().getVocabs()}" th:if="${iterStat.index < 5}">
+                                                <span th:text="${subject.getLabel()} + ' (' + ${subject.getCount()} +')'"></span><span th:if="!${iterStat.index == 4 or iterStat.last}"> | </span>
+                                            </span>
+                                        </dd-->
+                                    </dl>
+                                    <a class="card-link" th:href="@{/view/organisation(id=${organisation.getId()})}"><span class="card-link-btn">More information</span></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!---------- Pagination ---------->
+                    <div class="row align-items-center">
+                        <div class="container-fluid">
+                            <div class="row align-items-center">
+                                <p th:switch="${target}" class="col-md text-md-start text-center">
+                                    <span th:case="'researcher'">
+                                        <span th:replace="~{ fragments/pagination-count.html :: pagination_count(${researchers}, ${totalResearcherCount}, 'Researchers')}"></span>
+                                    </span>
+                                    <span th:case="'funding'">
+                                        <span th:replace="~{ fragments/pagination-count.html :: pagination_count(${grants}, ${totalGrantCount}, 'Funded Activites')}"></span>
+                                    </span>
+                                    <span th:case="'company'">
+                                        <span th:replace="~{ fragments/pagination-count.html :: pagination_count(${organisations}, ${totalOrganisationCount}, 'Organisation')}"></span>
+                                    </span>
+                                </p>
+                                <p class="col-md d-flex align-items-center justify-content-md-end justify-content-center">
+                                    <label th:for="pageSizeSelect" class="me-2 mb-0">Records per page:</label>
+                                    <select th:id="pageSizeSelect" class="form-select form-select-sm page-size-select" style="width: auto;">
+                                        <option value="10" th:selected="${pageable.getPageSize() == 10}">10</option>
+                                        <option value="25" th:selected="${pageable.getPageSize() == 25}">25</option>
+                                        <option value="50" th:selected="${pageable.getPageSize() == 50}">50</option>
+                                        <option value="100" th:selected="${pageable.getPageSize() == 100}">100</option>
+                                    </select>
+                                </p>
+                            </div>
+                        </div>
+                        <nav th:if="${numberOfPages > 0}" class="my-2" aria-label="navigation">
+                            <ul class="pagination justify-content-center">
+                                <li th:class="'page-item ' + (${currentPage == 0} ? 'disabled')">
+                                    <a th:if="${currentPage > 0}" class="page-link"
+                                    th:href="@{/search(target=${target},fq=${filterQuery},aq=${advanceQuery},q=${searchText},page=0,size=${pageable.getPageSize()},rpn=${rpn},fpn=${fpn},cpn=${cpn})}"
+                                    aria-label="Previous">
+                                        <span aria-hidden="true"><i class="fa fa-angle-double-left"></i></span>
+                                    </a>
+                                    <a th:if="${currentPage == 0}" class="page-link" aria-label="Previous">
+                                        <span aria-hidden="true"><i class="fa fa-angle-double-left"></i></span>
+                                    </a>
+                                </li>
+                                <li th:class="'page-item ' + (${currentPage == 0} ? 'disabled')">
+                                    <a th:if="${currentPage > 0}" class="page-link"
+                                    th:href="@{/search(target=${target},fq=${filterQuery},aq=${advanceQuery},q=${searchText},page=${currentPageD},size=${pageable.getPageSize()},rpn=${rpn},fpn=${fpn},cpn=${cpn})}"
+                                    aria-label="Previous">
+                                        <span aria-hidden="true"><i class="fa fa-angle-left"></i></span>
+                                    </a>
+                                    <a th:if="${currentPage == 0}" class="page-link" aria-label="Previous">
+                                        <span aria-hidden="true"><i class="fa fa-angle-left"></i></span>
+                                    </a>
+                                </li>
+                                <th:block th:each="i: ${#numbers.sequence(firstPageNumber, lastPageNumber)}">
+                                    <li th:if="${i == currentPage}" class="page-item active">
+                                        <a class="page-link" th:text="${i+1}"></a>
+                                    </li>
+                                    <li th:if="${i != currentPage && i < maxPageSize+1}" class="page-item">
+                                        <a class="page-link"
+                                        th:href="@{/search(target=${target},fq=${filterQuery},aq=${advanceQuery},q=${searchText},page=${i},size=${pageable.getPageSize()},rpn=${rpn},fpn=${fpn},cpn=${cpn})}"
+                                        th:text="${i+1}"></a>
+                                    </li>
+                                </th:block>
+                                <li th:class="'page-item ' + (${(currentPage == maxPageSize) or (currentPage < maxPageSize  and numberOfPages < maxPageSize and currentPage == numberOfPages)}  ? 'disabled')">
+                                    <a th:if="${currentPage < maxPageSize  and numberOfPages > maxPageSize}" class="page-link"
+                                    th:href="@{/search(target=${target},fq=${filterQuery},aq=${advanceQuery},q=${searchText},page=${currentPageI},size=${pageable.getPageSize()},rpn=${rpn},fpn=${fpn},cpn=${cpn})}"
+                                    aria-label="Next">
+                                        <span aria-hidden="true"><i class="fa fa-angle-right"></i></span>
+                                    </a>
+                                    <a th:if="${currentPage < maxPageSize  and numberOfPages < maxPageSize and currentPage == numberOfPages}" class="page-link"
+                                    th:href="@{/search(target=${target},fq=${filterQuery},aq=${advanceQuery},q=${searchText},page=${numberOfPages},size=${pageable.getPageSize()},rpn=${rpn},fpn=${fpn},cpn=${cpn})}"
+                                    aria-label="Next">
+                                        <span aria-hidden="true"><i class="fa fa-angle-right"></i></span>
+                                    </a>
+                                    <a th:if="${currentPage < maxPageSize  and numberOfPages < maxPageSize and currentPage != numberOfPages}" class="page-link"
+                                    th:href="@{/search(target=${target},fq=${filterQuery},aq=${advanceQuery},q=${searchText},page=${currentPageI},size=${pageable.getPageSize()},rpn=${rpn},fpn=${fpn},cpn=${cpn})}"
+                                    aria-label="Next">
+                                        <span aria-hidden="true"><i class="fa fa-angle-right"></i></span>
+                                    </a>
+                                    <a th:if="${currentPage == maxPageSize}" class="page-link" aria-label="Next">
+                                        <span aria-hidden="true"><i class="fa fa-angle-right"></i></span>
+                                    </a>
+                                </li>
+                                <li th:class="'page-item ' + (${(currentPage == maxPageSize) or (currentPage < maxPageSize  and numberOfPages < maxPageSize and currentPage == numberOfPages)}  ? 'disabled')">
+                                    <a th:if="${currentPage < maxPageSize and numberOfPages > maxPageSize}" class="page-link"
+                                    th:href="@{/search(target=${target},fq=${filterQuery},aq=${advanceQuery},q=${searchText},page=${maxPageSize},size=${pageable.getPageSize()},rpn=${rpn},fpn=${fpn},cpn=${cpn})}"
+                                    aria-label="Next">
+                                        <span aria-hidden="true"><i class="fa fa-angle-double-right"></i></span>
+                                    </a>
+                                    <a th:if="${currentPage < maxPageSize and numberOfPages < maxPageSize}" class="page-link"
+                                    th:href="@{/search(target=${target},fq=${filterQuery},aq=${advanceQuery},q=${searchText},page=${numberOfPages},size=${pageable.getPageSize()},rpn=${rpn},fpn=${fpn},cpn=${cpn})}"
+                                    aria-label="Next">
+                                        <span aria-hidden="true"><i class="fa fa-angle-double-right"></i></span>
+                                    </a>
+                                    <a th:if="${currentPage == maxPageSize}" class="page-link" aria-label="Next">
+                                        <span aria-hidden="true"><i class="fa fa-angle-double-right"></i></span>
+                                    </a>
+                                </li>
+                            </ul>
+                            <p th:if="${currentPage == maxPageSize and numberOfPages > maxPageSize}" class="pagination-entries-count">
+                                <i>Maximum page limit reached. Try refining your search with filters or add search terms to narrow your results.</i>
+                            </p>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="advancedSearchModal" tabindex="-1" role="dialog" aria-labelledby="advancedSearchModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="advancedSearchModalLabel">Advanced Search</h5>
+                    <button type="button" class="btn-close close-search-modal" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="advancedSearchBody">
+                    <input type="hidden" id="researcherAdvancedSearch" th:value="${advancedSearchResearcher}"/>
+                    <input type="hidden" id="grantAdvancedSearch" th:value="${advancedSearchGrant}"/>
+                    <input type="hidden" id="organisationAdvancedSearch" th:value="${advancedSearchOrganisation}"/>
+                    <div id="search-advanced-selector_researcher">
+                        <p>Advanced search on the <strong>Researcher</strong> index.</p>
+                        <div name="search-type-advance" th:each="search: ${advancedSearchResearcher}" class="search-type mb-2" th:attr="data-value=${search.fieldValue},data-title=${search.title}">
+                            <label th:text="${search.title}" class="form-label"></label>
+                            <div class="input-group input-with-icon">
+                                <input type="text" th:name="${search.fieldValue}" class="form-control" th:attr="data-value=${search.fieldValue},data-title=${search.title}">
+                                <button class="btn rounded-0 bg-white border-top border-bottom" style="border-right: 1px solid #d8d8d8;border-left: 0px" type="button">
+                                    <i th:id="${'r_s_'+search.fieldValue}" class="fa fa-info-circle icon"
+                                       data-bs-toggle="popover"  tabindex="0" th:attr="data-bs-content=${tooltips.getTooltipForId('r_s_'+search.fieldValue)}"
+                                       data-bs-placement="top" data-bs-trigger="hover focus" data-bs-html="true"> </i>
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div id="search-advanced-selector_funding" class="d-none">
+                        <p>Advanced search on the <strong>Funded Activity</strong> index.</p>
+                        <div name="search-type-advance" th:each="search: ${advancedSearchGrant}" class="search-type mb-2" th:attr="data-value=${search.fieldValue},data-title=${search.title}">
+                            <label th:text="${search.title}" class="form-label"></label>
+
+                            <th:block th:unless="${search.fieldValue} == 'status'">
+                                <div class="input-group input-with-icon">
+                                    <input type="text" th:name="${search.fieldValue}" class="form-control" th:attr="data-value=${search.fieldValue},data-title=${search.title}">
+                                    <button class="btn rounded-0 bg-white border-top border-bottom" style="border-right: 1px solid #d8d8d8;border-left: 0px" type="button">
+                                        <i th:id="${'f_s_'+search.fieldValue}" class="fa fa-info-circle icon"
+                                           data-bs-toggle="popover" tabindex="0" th:attr="data-bs-content=${tooltips.getTooltipForId('f_s_'+search.fieldValue)}"
+                                           data-bs-placement="top" data-bs-trigger="hover focus" data-bs-html="true"> </i>
+                                    </button>
+                                </div>
+                            </th:block>
+
+                            <th:block th:if="${search.fieldValue} == 'status'">
+                                <div class="dropdown1" style="display: flex; align-items: center; position: relative;" >
+                                    <select class="form-control" style="flex-grow: 1;padding-right: 25px;" th:name="${search.fieldValue}">
+                                        <option value="Active">Active</option>
+                                        <option value="Closed">Closed</option>
+                                        <option value="Declined">Declined</option>
+                                    </select>
+                                    <span class="fa fa-angle-down" style="position: absolute;right: 10px;pointer-events: none;"></span>
+                                </div>
+                            </th:block>
+                        </div>
+                    </div>
+
+                    <div id="search-advanced-selector_company" class="d-none">
+                        <p>Advanced search on the <strong>Organisation</strong> index.</p>
+                        <div name="search-type-advance" th:each="search: ${advancedSearchOrganisation}" class="search-type mb-2" th:attr="data-value=${search.fieldValue},data-title=${search.title}">
+                            <label th:text="${search.title}" class="form-label"></label>
+                            <th:block th:unless="${search.fieldValue == 'stateCodes' || search.fieldValue == 'abrTypeRaw'}">
+                                <div class="input-group input-with-icon">
+                                    <input type="text" th:name="${search.fieldValue}" class="form-control" th:attr="data-value=${search.fieldValue},data-title=${search.title}">
+                                    <button class="btn rounded-0 bg-white border-top border-bottom" style="border-right: 1px solid #d8d8d8;border-left: 0px" type="button">
+                                        <i th:id="${'c_s_'+search.fieldValue}" class="fa fa-info-circle icon"
+                                           data-bs-toggle="popover" tabindex="0" th:attr="data-bs-content=${tooltips.getTooltipForId('c_s_'+search.fieldValue)}"
+                                           data-bs-placement="top" data-bs-trigger="hover focus" data-bs-html="true"> </i>
+                                    </button>
+                                </div>
+                            </th:block>
+                            <th:block th:if="${search.fieldValue} == 'stateCodes'">
+                                <div class="dropdown1" style="display: flex; align-items: center; position: relative;" >
+                                    <select class="form-control" style="flex-grow: 1;padding-right: 25px;" th:name="${search.fieldValue}">
+                                        <option value="ACT">ACT</option>
+                                        <option value="NSW">NSW</option>
+                                        <option value="VIC">VIC</option>
+                                        <option value="QLD">QLD</option>
+                                        <option value="WA">WA</option>
+                                        <option value="SA">SA</option>
+                                        <option value="NT">NT</option>
+                                        <option value="TAS">TAS</option>
+                                    </select>
+                                    <span class="fa fa-angle-down" style="position: absolute;right: 10px;pointer-events: none;"></span>
+                                </div>
+                            </th:block>
+                            <th:block th:if="${search.fieldValue == 'abrTypeRaw'}">
+                                <div class="dropdown1" style="display: flex; align-items: center; position: relative;" >
+                                    <select class="form-control" style="flex-grow: 1;padding-right: 25px;" th:name="${search.fieldValue}">
+                                        <option value="Other Organisations">Other Organisations</option>
+                                        <option value="Australian Private Company">Australian Private Company</option>
+                                        <option value="Australian Public Company">Australian Public Company</option>
+                                        <option value="Other Incorporated Entity">Other Incorporated Entity</option>
+                                        <option value="State Government Entity">State Government Entity</option>
+                                        <option value="Other Unincorporated Entity">Other Unincorporated Entity</option>
+                                        <option value="Local Government Entity">Local Government Entity</option>
+                                        <option value="Commonwealth Government Entity">Commonwealth Government Entity</option>
+                                        <option value="State Government Statutory Authority">State Government Statutory Authority</option>
+                                        <option value="Other Partnership">Other Partnership</option>
+                                        <option value="State Government Other Incorporated Entity">State Government Other Incorporated Entity</option>
+                                        <option value="Co-operative">Co-operative</option>
+                                        <option value="Commonwealth Government Statutory Authority">Commonwealth Government Statutory Authority</option>
+                                        <option value="Territory Government Entity">Territory Government Entity</option>
+                                        <option value="Other Trust">Other Trust</option>
+                                        <option value="Commonwealth Government Other Unincorporated Entity">Commonwealth Government Other Unincorporated Entity</option>
+                                        <option value="Family Partnership">Family Partnership</option>
+                                        <option value="State Government Public Company">State Government Public Company</option>
+                                        <option value="Commonwealth Government Partnership">Commonwealth Government Partnership</option>
+                                        <option value="Local Government Statutory Authority">Local Government Statutory Authority</option>
+                                        <option value="Public Trading Trust">Public Trading Trust</option>
+                                        <option value="State Government Other Unincorporated Entity">State Government Other Unincorporated Entity</option>
+                                        <option value="State Government Private Company">State Government Private Company</option>
+                                        <option value="Territory Government Other Incorporated Entity">Territory Government Other Incorporated Entity</option>
+                                    </select>
+                                    <span class="fa fa-angle-down" style="position: absolute;right: 10px;pointer-events: none;"></span>
+                                </div>
+                            </th:block>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary close-search-modal" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-info" id="searchButton"><i class="fa fa-search"></i> Search</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+</body>
+</html>

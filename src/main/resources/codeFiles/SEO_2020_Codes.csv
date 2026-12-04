@@ -1,0 +1,148 @@
+ANZSRC Field Codes,Field Name
+10,ANIMAL PRODUCTION AND ANIMAL PRIMARY PRODUCTS
+1001,Environmentally sustainable animal production
+1002,Fisheries - aquaculture
+1003,Fisheries - wild caught
+1004,Livestock raising
+1005,Pasture, browse and fodder crops
+1006,Primary products from animals
+1099,Other animal production and animal primary products
+11,COMMERCIAL SERVICES AND TOURISM
+1101,Environmentally sustainable commercial services and tourism
+1102,Financial services
+1103,Property, business support services and trade
+1104,Tourism services
+1105,Water and waste services
+1199,Other commercial services and tourism
+12,CONSTRUCTION
+1201,Building management and services
+1202,Construction design
+1203,Construction materials performance and processes
+1204,Construction planning
+1205,Construction processes
+1206,Environmentally sustainable construction activities
+1299,Other construction
+13,CULTURE AND SOCIETY
+1301,Arts
+1302,Communication
+1303,Ethics
+1304,Heritage
+1305,Religion
+1306,Sport, exercise and recreation
+1307,Understanding past societies
+1399,Other culture and society
+14,DEFENCE
+1401,Defence
+15,ECONOMIC FRAMEWORK
+1501,International trade policy
+1502,Macroeconomics
+1503,Management and productivity
+1504,Measurement standards and calibration services
+1505,Microeconomics
+1599,Other economic framework
+16,EDUCATION AND TRAINING
+1601,Learner and learning
+1602,Schools and learning environments
+1603,Teaching and curriculum
+1699,Other education and training
+17,ENERGY
+1701,Energy efficiency
+1702,Energy exploration
+1703,Energy storage, distribution and supply
+1704,Energy transformation
+1705,Environmentally sustainable energy activities
+1706,Mining and extraction of energy resources
+1707,Processing of energy sources
+1708,Renewable energy
+1799,Other energy
+18,ENVIRONMENTAL MANAGEMENT
+1801,Air quality, atmosphere and weather
+1802,Coastal and estuarine systems and management
+1803,Fresh, ground and surface water systems and management
+1804,Management of Antarctic and Southern Ocean environments
+1805,Marine systems and management
+1806,Terrestrial systems and management
+1899,Other environmental management
+19,ENVIRONMENTAL POLICY, CLIMATE CHANGE AND NATURAL HAZARDS
+1901,Adaptation to climate change
+1902,Environmental policy, legislation and standards
+1903,Mitigation of climate change
+1904,Natural hazards
+1905,Understanding climate change
+1999,Other environmental policy, climate change and natural hazards
+20,HEALTH
+2001,Clinical health
+2002,Evaluation of health and support services
+2003,Provision of health and support services
+2004,Public health (excl. specific population health)
+2005,Specific population health (excl. Indigenous health)
+2099,Other health
+21,INDIGENOUS
+2101,Aboriginal and Torres Strait Islander community services
+2102,Aboriginal and Torres Strait Islander education
+2103,Aboriginal and Torres Strait Islander health
+2104,Aboriginal and Torres Strait Islander heritage and culture
+2105,Ngā ratonga hapori Māori (Māori community services)
+2106,Mātauranga Māori (Māori education)
+2107,Te hauora (hauora Māori) (Māori health)
+2108,Te tuku ihotanga me te ahurea Māori (Māori heritage and culture)
+2109,Pacific Peoples community services
+2110,Pacific Peoples education
+2111,Pacific Peoples health
+2112,Pacific Peoples heritage and culture
+2199,Other Indigenous
+22,INFORMATION AND COMMUNICATION SERVICES
+2201,Communication technologies, systems and services
+2202,Environmentally sustainable information and communication services
+2203,Information services
+2204,Information systems, technologies and services
+2205,Media services
+2299,Other information and communication services
+23,LAW, POLITICS AND COMMUNITY SERVICES
+2301,Community services
+2302,Government and politics
+2303,International relations
+2304,Justice and the law
+2305,Work and labour market
+2399,Other law, politics and community services
+24,MANUFACTURING
+2401,Agricultural chemicals
+2402,Basic metal products
+2403,Ceramics, glass and industrial mineral products
+2404,Computer, electronic and communication equipment
+2405,Dairy products
+2406,Environmentally sustainable manufacturing activities
+2407,Fabricated metal products
+2408,Human pharmaceutical products
+2409,Industrial chemicals and related products
+2410,Instrumentation
+2411,Leather products, fibre processing and textiles
+2412,Machinery and equipment
+2413,Processed food products and beverages (excl. dairy products)
+2414,Processed non-food agriculture products (excl. wood, paper and fibre)
+2415,Transport equipment
+2416,Veterinary pharmaceutical products
+2417,Wood, wood products and paper
+2499,Other manufacturing
+25,MINERAL RESOURCES (EXCL. ENERGY RESOURCES)
+2501,Environmentally sustainable mineral resource activities
+2502,First stage treatment of minerals
+2503,Mineral exploration
+2504,Primary mining and extraction of minerals
+2599,Other mineral resources (excl. energy resources)
+26,PLANT PRODUCTION AND PLANT PRIMARY PRODUCTS
+2601,Environmentally sustainable plant production
+2602,Forestry
+2603,Grains and seeds
+2604,Harvesting and packaging of plant products
+2605,Horticultural crops
+2606,Industrial crops
+2699,Other plant production and plant primary products
+27,TRANSPORT
+2701,Aerospace transport
+2702,Environmentally sustainable transport activities
+2703,Ground transport
+2704,Water transport
+2799,Other transport
+28,EXPANDING KNOWLEDGE
+2801,Expanding knowledge

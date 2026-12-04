@@ -1,0 +1,4 @@
+<span 
+    th:fragment="pagination_count(items, total, term)"
+    th:if="${!(items!= null && items.isEmpty())}"
+    th:text="'Showing ' + ${(pageable.pageNumber*pageable.pageSize)+1} + '-' + ${(pageable.pageNumber*pageable.pageSize)+items.size()} + ' of ' + ${total} + ' ' + ${term}"></span>
